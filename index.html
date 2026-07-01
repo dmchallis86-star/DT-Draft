@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1320" />
+<link rel="manifest" href="manifest.json" />
+<title>D&T Draft HQ 2.2</title>
+<style>
+:root {
+  --bg:#080d14; --bg2:#0b1320; --card:#111a27; --card2:#162234; --line:#28364a;
+  --text:#f5f8ff; --muted:#9fb0c7; --accent:#16f2a3; --accent2:#55b7ff; --warn:#ffd166; --danger:#ff5c7c;
+  --shadow:0 18px 38px rgba(0,0,0,.42); --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 15% -5%,#17385a 0,#080d14 34%,#05070b 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+body{padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 20px);}
+.app{max-width:760px;margin:0 auto;}
+.brand{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:26px;background:linear-gradient(135deg,rgba(17,26,39,.96),rgba(10,20,34,.96));box-shadow:var(--shadow);padding:16px 16px 14px;}
+.brand:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 48%,rgba(255,255,255,.035) 49% 51%,transparent 52%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px);opacity:.38;transform:skewY(-4deg) scale(1.08);}
+.brand-inner{position:relative;display:flex;gap:12px;align-items:center}
+.logo{width:74px;height:62px;border-radius:20px;background:radial-gradient(circle at 75% 20%,#ffffff 0 8%,transparent 9%),linear-gradient(145deg,#13233a,#07111d);position:relative;flex:0 0 auto;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(0,0,0,.38),0 0 0 3px rgba(22,242,163,.10),inset 0 0 24px rgba(85,183,255,.18);overflow:hidden}
+.logo:before{content:"";position:absolute;right:8px;top:6px;width:28px;height:38px;border:4px solid #16f2a3;border-bottom:0;border-radius:6px 6px 0 0;filter:drop-shadow(0 0 8px rgba(22,242,163,.55))}
+.logo:after{content:"";position:absolute;right:20px;top:42px;width:4px;height:18px;background:#16f2a3;box-shadow:0 0 8px rgba(22,242,163,.65)}
+.logo .ball{position:absolute;left:7px;top:11px;width:34px;height:22px;background:linear-gradient(135deg,#b96d28,#6d3412);border-radius:50%;transform:rotate(-24deg);box-shadow:0 8px 15px rgba(0,0,0,.42),inset 0 0 0 2px rgba(255,255,255,.10)}
+.logo .ball:before{content:"";position:absolute;left:9px;top:4px;width:3px;height:14px;background:#f6e4c7;border-radius:3px;box-shadow:6px 2px 0 -1px #f6e4c7,6px 6px 0 -1px #f6e4c7,6px 10px 0 -1px #f6e4c7}
+.logo .dt{position:absolute;left:8px;bottom:4px;font-size:18px;font-weight:1000;letter-spacing:-2px;color:#f8fbff;text-shadow:0 0 10px rgba(85,183,255,.85),0 2px 0 #06111c}
+.brand h1{margin:0;font-size:clamp(22px,6vw,32px);line-height:.98;font-weight:1000;letter-spacing:-.03em}
+.brand .kicker{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--warn);font-weight:900;margin-bottom:4px}
+.brand .sub{margin-top:6px;color:var(--muted);font-size:12px;font-weight:750}
+.nav{display:flex;gap:5px;margin:10px 0 12px;}
+.nav button{flex:1;min-width:0;border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:8px 2px;background:rgba(17,26,39,.86);color:var(--muted);font-size:10px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.nav button .ico{display:block;font-size:17px;line-height:17px;margin-bottom:3px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.nav button.active{background:linear-gradient(180deg,rgba(22,242,163,.20),rgba(85,183,255,.12));color:var(--text);border-color:rgba(22,242,163,.72);box-shadow:0 0 0 1px rgba(22,242,163,.22),0 14px 28px rgba(22,242,163,.10)}
+.panel{display:none;animation:fade .16s ease-out}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:linear-gradient(180deg,rgba(22,34,52,.95),rgba(13,20,31,.95));border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 10px;font-size:18px;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.clock{display:block}
+.clock-main{border-radius:20px;padding:15px;background:linear-gradient(135deg,rgba(22,242,163,.15),rgba(85,183,255,.08));border:1px solid rgba(22,242,163,.35)}
+.clock-main small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.clock-main b{display:block;font-size:34px;line-height:1;margin-top:6px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:#0d1725;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px;color:#dce8f8;font-weight:800}
+.recommend{border:1px solid rgba(22,242,163,.44);background:linear-gradient(180deg,rgba(22,242,163,.10),rgba(17,26,39,.98))}
+.rec-list{display:grid;gap:10px;margin-top:12px}
+.rec-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:12px}
+.rec-card.primary-rec{background:linear-gradient(135deg,rgba(22,242,163,.16),rgba(85,183,255,.08));border-color:rgba(22,242,163,.50)}
+.rec-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rec-rank{width:30px;height:30px;border-radius:12px;background:#0b1522;border:1px solid var(--line);display:grid;place-items:center;font-weight:1000;color:var(--accent)}
+.roster-grid{display:grid;gap:8px;margin-top:10px}
+.roster-player-slot{border:1px solid #28364a;border-radius:15px;background:#101a28;padding:9px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.roster-player-slot.filled{border-color:rgba(22,242,163,.45);background:rgba(22,242,163,.08)}
+.roster-player-slot .slot-label{font-size:11px;color:var(--muted);font-weight:1000;text-transform:uppercase}
+.roster-player-slot .slot-player{font-size:13px;font-weight:1000}
+.roster-player-slot .slot-bye{font-size:11px;color:#dce8f8;background:#0b1522;border:1px solid var(--line);border-radius:999px;padding:4px 7px;white-space:nowrap}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rec-name{font-size:25px;font-weight:1000;letter-spacing:-.035em}
+.score{min-width:72px;height:72px;border-radius:22px;background:conic-gradient(var(--accent) calc(var(--s)*1%),#26364a 0);display:grid;place-items:center}
+.score span{background:#09111d;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-weight:1000}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:11px;padding:5px 8px;border-radius:999px;background:#0c1623;border:1px solid var(--line);font-weight:900;color:#d9e8fb}
+.insights{display:grid;gap:8px;margin-top:12px}
+.insight{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);padding:10px;border-radius:15px;font-size:13px;color:#dbe6f6}
+.insight i{font-style:normal;width:25px;height:25px;border-radius:9px;display:grid;place-items:center;background:rgba(22,242,163,.14)}
+.roster-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.slot{padding:6px 8px;border-radius:10px;background:#101a28;border:1px solid #28364a;color:#8ea2ba;font-size:11px;font-weight:1000}
+.slot.filled{background:rgba(22,242,163,.14);color:#eafff7;border-color:rgba(22,242,163,.55)}
+.searchbar{display:flex;gap:8px;margin:10px 0}
+input,select,textarea{width:100%;background:#0d1725;color:var(--text);border:1px solid #2b3a50;border-radius:13px;padding:10px;font-weight:750}
+button{cursor:pointer}
+.primary{border:0;border-radius:15px;background:linear-gradient(135deg,var(--accent),#58d7ff);color:#06111c;font-weight:1000;padding:11px 13px}
+.ghost{border:1px solid var(--line);border-radius:15px;background:#101a28;color:#e7effc;font-weight:900;padding:10px 12px}
+.player-card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#101827;border:1px solid #25344a;border-radius:18px;padding:12px;margin-bottom:9px}
+.player-name{font-size:16px;font-weight:1000}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.pos{font-size:11px;border-radius:8px;padding:4px 7px;font-weight:1000;background:#243346}
+.pos.RB{background:rgba(22,242,163,.18);color:#bffff0}.pos.WR{background:rgba(85,183,255,.18);color:#ccecff}.pos.QB{background:rgba(255,209,102,.18);color:#ffe7a6}.pos.TE{background:rgba(255,92,124,.18);color:#ffc4d0}
+.value{font-weight:1000;color:var(--accent)}
+.draftbtn{border:0;background:var(--accent);color:#06111c;font-weight:1000;border-radius:13px;padding:9px 11px}
+.board-wrap{overflow-x:auto;padding-bottom:6px}
+.board{border-collapse:separate;border-spacing:6px;min-width:980px;width:100%}
+.board th{font-size:11px;color:#b9c8dc;text-align:center;padding:7px}
+.board td{background:#101827;border:1px solid #28364a;border-radius:12px;min-width:96px;height:56px;padding:6px;font-size:11px;vertical-align:top}
+.board .picked{background:linear-gradient(180deg,#17263a,#0d1623);border-color:rgba(22,242,163,.35)}
+.row-card{display:grid;grid-template-columns:68px 1fr;gap:10px;background:#101827;border:1px solid #26364b;border-radius:18px;padding:10px;margin-bottom:9px}
+.movebox{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.movebox button{border:1px solid #34465f;background:#172236;color:white;border-radius:10px;font-weight:1000;font-size:18px;min-height:40px}
+.rank-form{display:grid;grid-template-columns:70px 1fr 74px 62px;gap:8px;align-items:center}
+.rank-form label{font-size:10px;color:var(--muted);font-weight:900;text-transform:uppercase}
+.rank-form .namefield{grid-column:span 2}
+.footer-space{height:20px}
+.news-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.news-links a{text-decoration:none;color:#07111d;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:11px;border-radius:14px;font-weight:1000;text-align:center}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lineup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.teamnames{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.smallnote{font-size:12px;color:var(--muted);font-weight:800;line-height:1.35}
+@media (max-width:430px){.lineup-grid{grid-template-columns:repeat(2,1fr)}}
+
+.value-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:1000;text-transform:uppercase;letter-spacing:.04em;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#aab8cc}.value-pill.hit{color:#07120d;background:linear-gradient(135deg,#16f2a3,#88ff4d);box-shadow:0 0 18px rgba(22,242,163,.22);border-color:rgba(22,242,163,.7)}.value-pill.mega{background:linear-gradient(135deg,#ffd166,#16f2a3);color:#07120d;box-shadow:0 0 22px rgba(255,209,102,.22)}.player-card.value-hit{border-color:rgba(22,242,163,.46);box-shadow:0 0 0 1px rgba(22,242,163,.14),0 12px 30px rgba(0,0,0,.28)}.compact-help{margin-top:-4px;margin-bottom:12px}.available-actions{position:sticky;bottom:10px;margin-top:14px;display:flex;justify-content:center;padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(8,13,22,.15),rgba(8,13,22,.86));backdrop-filter:blur(10px)}.available-actions button{width:100%;max-width:420px}
+@media (min-width:680px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+@media (max-width:430px){body{padding-left:8px;padding-right:8px}.brand{padding:13px}.logo{width:48px;height:48px}.brand h1{font-size:24px}.brand .sub{font-size:11px}.nav{gap:4px}.nav button{font-size:9.5px;padding:7px 1px}.clock{grid-template-columns:1fr}.rank-form{grid-template-columns:54px 1fr 58px}.rank-form .namefield{grid-column:span 2}}
+
+/* v11 visual polish */
+.brand{background:radial-gradient(circle at 60% 20%,rgba(22,242,163,.22),transparent 35%),linear-gradient(135deg,#07111d,#0b1727 55%,#05080d);}
+.logo{width:86px;height:70px;border-radius:22px;background:radial-gradient(circle at 70% 16%,rgba(255,255,255,.2),transparent 9%),linear-gradient(145deg,#0b1625,#07111d);}
+.logo:before{right:11px;top:5px;width:34px;height:45px;border:5px solid #ffcf47;border-bottom:0;box-shadow:0 0 18px rgba(255,207,71,.65)}
+.logo:after{right:26px;top:50px;width:5px;height:17px;background:#ffcf47;box-shadow:0 0 14px rgba(255,207,71,.75)}
+.logo .ball{left:7px;top:8px;width:46px;height:28px;background:linear-gradient(135deg,#ff9a3c,#7a3214);box-shadow:0 0 16px rgba(255,133,36,.45),inset 0 0 0 2px rgba(255,255,255,.12)}
+.logo .dt{left:7px;bottom:2px;font-size:23px;color:#fff;text-shadow:0 0 12px rgba(22,242,163,.95),0 3px 0 #03111c;-webkit-text-stroke:1px rgba(22,242,163,.35)}
+.logo .trail{position:absolute;left:1px;top:13px;width:42px;height:4px;background:linear-gradient(90deg,transparent,#16f2a3,#55b7ff);transform:rotate(-21deg);filter:blur(.2px);box-shadow:-8px 9px 0 -1px rgba(22,242,163,.8),-15px 18px 0 -2px rgba(85,183,255,.65)}
+.algo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.algo-metric{background:#0b1522;border:1px solid #26364b;border-radius:14px;padding:10px 7px;text-align:center}
+.algo-metric b{display:block;font-size:18px;color:var(--accent)}
+.algo-metric span{display:block;color:var(--muted);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.metric-bar{height:7px;background:#26364a;border-radius:999px;overflow:hidden;margin-top:7px}.metric-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+.best-value-card{border:1px solid rgba(255,209,102,.35);background:linear-gradient(135deg,rgba(255,209,102,.10),rgba(17,26,39,.96));border-radius:18px;padding:12px;margin-bottom:10px}
+.best-value-card h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--warn)}
+.best-value-card .big{font-size:22px;font-weight:1000;margin-top:5px;letter-spacing:-.03em}
+.board td.pos-RB{border-color:rgba(22,242,163,.45);background:linear-gradient(180deg,rgba(22,242,163,.16),rgba(16,24,39,.94))}.board td.pos-WR{border-color:rgba(85,183,255,.45);background:linear-gradient(180deg,rgba(85,183,255,.16),rgba(16,24,39,.94))}.board td.pos-QB{border-color:rgba(255,209,102,.50);background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(16,24,39,.94))}.board td.pos-TE{border-color:rgba(255,92,124,.45);background:linear-gradient(180deg,rgba(255,92,124,.16),rgba(16,24,39,.94))}.board td.pos-K{border-color:rgba(190,148,255,.45);background:linear-gradient(180deg,rgba(190,148,255,.15),rgba(16,24,39,.94))}.board td.pos-DST{border-color:rgba(54,224,219,.45);background:linear-gradient(180deg,rgba(54,224,219,.15),rgba(16,24,39,.94))}
+.board .poschip{display:inline-block;margin-top:3px;border-radius:999px;padding:3px 6px;font-weight:1000;font-size:10px;color:white}.poschip.RB{background:#109e66}.poschip.WR{background:#1479ce}.poschip.QB{background:#c58c18}.poschip.TE{background:#c43c5a}.poschip.K{background:#8d61d6}.poschip.DST{background:#12a9a4}
+
+
+/* v12 premium visual refresh */
+body{background:
+  radial-gradient(circle at 50% -10%,rgba(28,126,214,.28),transparent 34%),
+  radial-gradient(circle at 10% 12%,rgba(22,242,163,.16),transparent 28%),
+  linear-gradient(180deg,#040812 0%,#08111d 48%,#05070b 100%);
+}
+.app:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 78%);opacity:.45;z-index:-1}
+.brand{background:linear-gradient(135deg,#07111d 0%,#0a1b31 46%,#06101a 100%);border-color:rgba(22,242,163,.30);box-shadow:0 0 0 1px rgba(22,242,163,.13),0 22px 48px rgba(0,0,0,.55),0 0 46px rgba(22,242,163,.10);}
+.brand:after{content:"";position:absolute;right:-45px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(85,183,255,.24),transparent 62%);}
+.logo{width:88px;height:74px;border-radius:24px;background:radial-gradient(circle at 74% 18%,#fff8d8 0 5%,transparent 7%),linear-gradient(145deg,#102a42,#07101d 50%,#02060b);border-color:rgba(255,255,255,.28);box-shadow:0 0 0 3px rgba(22,242,163,.10),0 0 32px rgba(85,183,255,.26),inset 0 0 28px rgba(22,242,163,.13);}
+.logo:before{border-color:#ffcf58;filter:drop-shadow(0 0 10px rgba(255,207,88,.85));right:10px;top:7px;height:43px;width:33px}
+.logo:after{background:#ffcf58;box-shadow:0 0 10px rgba(255,207,88,.9);right:25px;top:50px;height:20px}
+.logo .ball{left:8px;top:13px;width:42px;height:26px;background:linear-gradient(135deg,#ff9b34,#8c3f14);box-shadow:14px -5px 0 -13px #16f2a3,22px -9px 0 -21px #55b7ff,0 10px 18px rgba(0,0,0,.46)}
+.logo .ball:after{content:"";position:absolute;inset:-5px -18px auto auto;width:46px;height:2px;background:linear-gradient(90deg,#16f2a3,transparent);transform:rotate(8deg);filter:drop-shadow(0 0 6px #16f2a3)}
+.logo .dt{font-size:21px;bottom:5px;color:#ffffff;text-shadow:0 0 8px #16f2a3,0 0 18px rgba(85,183,255,.9),0 3px 0 #03101b}
+.brand h1{font-size:clamp(25px,7vw,36px);text-transform:uppercase;letter-spacing:-.045em;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(85,183,255,.25)}
+.brand .kicker{color:#16f2a3;text-shadow:0 0 16px rgba(22,242,163,.32)}
+.nav{position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:5;background:rgba(5,9,15,.78);backdrop-filter:blur(18px);padding:7px;border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.nav button{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-radius:15px;min-height:54px;}
+.nav button.active{background:linear-gradient(180deg,rgba(22,242,163,.24),rgba(22,242,163,.06));box-shadow:inset 0 -3px 0 #16f2a3,0 0 22px rgba(22,242,163,.18)}
+.card{background:linear-gradient(180deg,rgba(18,31,48,.94),rgba(8,14,24,.96));border-color:rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04)}
+.clock-main{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(22,242,163,.18),rgba(85,183,255,.08));box-shadow:inset 0 0 28px rgba(22,242,163,.08)}
+.clock-main:after{content:"";position:absolute;right:-34px;bottom:-44px;width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,rgba(22,242,163,.15),transparent 65%)}
+.clock-main b{text-transform:uppercase;font-size:clamp(30px,9vw,44px);letter-spacing:-.05em;text-shadow:0 0 26px rgba(22,242,163,.22)}
+.draft-actions{display:flex;gap:9px;margin-top:12px;position:relative;z-index:1}.undo-primary{flex:1;border:0;border-radius:16px;padding:12px;background:linear-gradient(135deg,#ffcf58,#ff7a3d);color:#1a0f04;font-weight:1000;box-shadow:0 10px 24px rgba(255,122,61,.19)}.ghost.mini{padding:10px 14px;white-space:nowrap}
+.rec-list{grid-template-columns:1fr;}
+.rec-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(17,28,44,.98),rgba(8,14,24,.98));box-shadow:0 16px 28px rgba(0,0,0,.30)}
+.rec-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.rec-card:nth-child(2):before{background:#55b7ff}.rec-card:nth-child(3):before{background:#a66bff}
+.score{box-shadow:0 0 18px rgba(22,242,163,.22)}
+.algorithm-card{border-color:rgba(85,183,255,.24);background:linear-gradient(135deg,rgba(85,183,255,.10),rgba(22,242,163,.06),rgba(17,26,39,.95))}
+.algo-explain{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.algo-explain div{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);border-radius:15px;padding:10px;text-align:center}.algo-explain b{display:block;color:#16f2a3;font-size:18px}.algo-explain span{font-size:10px;color:#b9c8dc;font-weight:900;text-transform:uppercase}
+.player-card{background:linear-gradient(135deg,rgba(18,29,45,.98),rgba(8,15,25,.98));border-color:rgba(255,255,255,.10);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.draftbtn,.primary{box-shadow:0 0 18px rgba(22,242,163,.20)}
+.board td.picked.pos-RB{border-color:rgba(22,242,163,.55);background:linear-gradient(180deg,rgba(22,242,163,.18),rgba(12,26,22,.95))}.board td.picked.pos-WR{border-color:rgba(85,183,255,.55);background:linear-gradient(180deg,rgba(85,183,255,.18),rgba(11,23,35,.95))}.board td.picked.pos-QB{border-color:rgba(255,209,102,.58);background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(32,24,9,.95))}.board td.picked.pos-TE{border-color:rgba(255,92,124,.58);background:linear-gradient(180deg,rgba(255,92,124,.16),rgba(30,13,20,.95))}.board td.picked.pos-K{border-color:rgba(214,180,255,.52);background:linear-gradient(180deg,rgba(166,107,255,.15),rgba(24,15,38,.95))}.board td.picked.pos-DST{border-color:rgba(44,220,255,.52);background:linear-gradient(180deg,rgba(44,220,255,.14),rgba(8,27,33,.95))}
+
+.value-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:1000;text-transform:uppercase;letter-spacing:.04em;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#aab8cc}.value-pill.hit{color:#07120d;background:linear-gradient(135deg,#16f2a3,#88ff4d);box-shadow:0 0 18px rgba(22,242,163,.22);border-color:rgba(22,242,163,.7)}.value-pill.mega{background:linear-gradient(135deg,#ffd166,#16f2a3);color:#07120d;box-shadow:0 0 22px rgba(255,209,102,.22)}.player-card.value-hit{border-color:rgba(22,242,163,.46);box-shadow:0 0 0 1px rgba(22,242,163,.14),0 12px 30px rgba(0,0,0,.28)}.compact-help{margin-top:-4px;margin-bottom:12px}.available-actions{position:sticky;bottom:10px;margin-top:14px;display:flex;justify-content:center;padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(8,13,22,.15),rgba(8,13,22,.86));backdrop-filter:blur(10px)}.available-actions button{width:100%;max-width:420px}
+@media (min-width:680px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}.rec-list{grid-template-columns:repeat(3,1fr)}.rec-card .insights{display:none}.rec-card.primary-rec .insights{display:grid}}
+@media (max-width:430px){.algo-explain{grid-template-columns:repeat(2,1fr)}.nav button .ico{font-size:16px}.nav button{min-height:50px}.logo{width:64px;height:56px}.brand h1{font-size:23px}.brand .sub{font-size:10px}.draft-actions{flex-direction:row}.rec-name{font-size:22px!important}}
+
+
+/* v15: polished recommendation cards, board hierarchy, cleaner insights */
+.visual-logo{width:96px;height:70px;border-radius:22px;padding:0;background:#07111d;border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 3px rgba(22,242,163,.10);overflow:hidden}
+.visual-logo:before,.visual-logo:after{content:none!important;display:none!important}.visual-logo svg{width:100%;height:100%;display:block}.visual-logo .ball,.visual-logo .dt,.visual-logo .trail{display:none!important}
+.value-pill.mega{animation:valuePulse 1.8s ease-in-out infinite}@keyframes valuePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+
+/* v15 refinements */
+.algo-grid{gap:10px;margin-top:14px}
+.algo-metric{padding:13px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border-color:rgba(255,255,255,.12)}
+.algo-metric b{font-size:22px;line-height:1;color:#f4fbff;text-shadow:0 0 15px rgba(22,242,163,.18)}
+.algo-metric span{margin-top:6px;color:#91a5bd;font-size:10px;letter-spacing:.11em}
+.metric-bar{display:none!important}
+.rec-card{border-radius:22px}.rec-card:nth-child(1){border-color:rgba(22,242,163,.52);box-shadow:0 0 0 1px rgba(22,242,163,.14),0 18px 34px rgba(0,0,0,.34)}.rec-card:nth-child(2){border-color:rgba(85,183,255,.45)}.rec-card:nth-child(3){border-color:rgba(166,107,255,.45)}
+.draft-cta{width:100%;margin-top:12px;border-radius:999px;background:linear-gradient(135deg,#16f2a3,#55b7ff);color:#04111b;box-shadow:0 12px 28px rgba(22,242,163,.18)}
+.draft-cta:after{content:'  →';font-weight:1000}
+.board td{height:72px;min-width:118px;padding:8px}
+.board-player{font-size:12px;font-weight:1000;line-height:1.12;margin-top:3px;color:#f6fbff;letter-spacing:-.015em}
+.board-topline{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#8fa3bd;font-size:10px;font-weight:900}
+.board-meta,.board-values{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.board-pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 6px;font-size:9.5px;font-weight:1000;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.055);color:#b8c7da;line-height:1}
+.board-pill.value-pos{border-color:rgba(22,242,163,.55);background:rgba(22,242,163,.14);color:#91ffd7}.board-pill.value-neg{border-color:rgba(255,92,124,.42);background:rgba(255,92,124,.12);color:#ff9eb1}.board-pill.value-even{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.045);color:#c5d0df}
+.board-pill.dt{border-color:rgba(85,183,255,.42);background:rgba(85,183,255,.12);color:#bee6ff}.board-pill.bye{border-color:rgba(255,209,102,.25);background:rgba(255,209,102,.08);color:#ffe3a3}
+.board-empty{opacity:.42;font-weight:900;color:#65758b;margin-top:12px;text-align:center}
+
+
+/* D&T Draft HQ 2.2 polish */
+.brand{background:linear-gradient(135deg,#08111d,#0d1f35 52%,#06101a);border-color:rgba(22,242,163,.24)}
+.logo{border-radius:22px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.12),transparent 26%),linear-gradient(145deg,#06111d,#101d31);box-shadow:0 0 0 2px rgba(22,242,163,.24),0 0 28px rgba(22,242,163,.18),0 18px 38px rgba(0,0,0,.55)}
+.logo:before{right:12px;top:5px;width:32px;height:41px;border:5px solid #ffdf70;border-bottom:0;border-radius:7px 7px 0 0;filter:drop-shadow(0 0 9px rgba(255,209,102,.75))}
+.logo:after{right:26px;top:44px;width:5px;height:22px;background:#ffdf70;box-shadow:0 0 10px rgba(255,209,102,.8)}
+.logo .ball{left:8px;top:13px;width:38px;height:24px;transform:rotate(-25deg);background:linear-gradient(135deg,#e07a2d,#77330f);box-shadow:0 0 20px rgba(255,113,36,.34),inset 0 0 0 2px rgba(255,255,255,.13)}
+.logo .dt{font-size:20px;color:#f7fbff;text-shadow:0 0 12px rgba(22,242,163,.75),0 2px 0 #06111c}
+.rec-card{position:relative;overflow:hidden}.rec-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}.rec-card:nth-child(2):before{background:var(--accent2)}.rec-card:nth-child(3):before{background:#b16cff}.rec-card.primary-rec{box-shadow:0 0 0 1px rgba(22,242,163,.2),0 0 34px rgba(22,242,163,.10)}
+.role-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:.11em;background:rgba(22,242,163,.14);color:#dffff5;border:1px solid rgba(22,242,163,.42)}
+.role-chip.value-role{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.45);color:#fff1c1}.role-chip.upside-role{background:rgba(177,108,255,.15);border-color:rgba(177,108,255,.45);color:#ead8ff}
+.algo-grid{grid-template-columns:repeat(3,1fr);gap:8px}.algo-metric{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:16px}.algo-metric b{font-size:24px}.algo-metric span{margin-top:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:1000}
+.quick-reasons{display:grid;gap:8px;margin-top:12px}.quick-reason{display:flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.045);border-radius:14px;padding:9px 10px;font-size:13px}.quick-reason .qr-icon{width:26px;height:26px;border-radius:10px;display:grid;place-items:center;background:rgba(22,242,163,.13)}
+.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.insight-chip{min-height:58px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-radius:15px;padding:9px 10px;display:flex;align-items:center;gap:8px}
+.insight-chip b{display:block;font-size:13px;line-height:1.1;color:#fff}
+.insight-chip span{display:block;margin-top:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:1000}
+.insight-emoji{width:30px;height:30px;border-radius:12px;display:grid;place-items:center;background:rgba(22,242,163,.14);font-size:16px}
+.insight-chip.value .insight-emoji{background:rgba(22,242,163,.18)}
+.insight-chip.cliff .insight-emoji{background:rgba(255,196,74,.18)}
+.insight-chip.fit .insight-emoji{background:rgba(85,183,255,.16)}
+.insight-chip.risk .insight-emoji{background:rgba(255,85,85,.14)}
+@media (min-width:680px){.insight-grid{grid-template-columns:repeat(4,1fr)}}
+
+.draft-cta{margin-top:12px;width:100%;border-radius:999px;padding:13px 14px;box-shadow:0 10px 24px rgba(22,242,163,.14)}
+.detailbtn{margin-top:9px;width:100%;border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.055);color:#e8f0fb;border:1px solid rgba(255,255,255,.11);font-weight:900}
+.grade{font-size:12px;font-weight:1000;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}.conf-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900;text-align:center;margin-top:-10px}
+.player-card{transition:transform .12s ease, border-color .12s ease}.player-card:active{transform:scale(.99)}
+.modal{position:fixed;inset:0;z-index:1000;display:none;background:rgba(0,0,0,.58);backdrop-filter:blur(10px);padding:24px 12px;overflow:auto}.modal.active{display:block}.modal-card{max-width:680px;margin:40px auto;background:linear-gradient(180deg,#17253a,#0b121d);border:1px solid rgba(22,242,163,.35);box-shadow:0 24px 60px rgba(0,0,0,.6);border-radius:26px;padding:18px}.modal-close{float:right;border:1px solid var(--line);background:#101827;color:white;border-radius:999px;padding:8px 12px;font-weight:1000}
+.tier-bars{display:grid;gap:8px;margin-top:10px}.tier-bar{display:grid;grid-template-columns:42px 1fr 58px;gap:8px;align-items:center;font-size:12px;font-weight:900}.tier-track{height:9px;border-radius:999px;background:#223247;overflow:hidden}.tier-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+@media (min-width:680px){.rec-list{grid-template-columns:repeat(3,1fr)}.rec-card .quick-reasons{display:none}.rec-card.primary-rec .quick-reasons{display:grid}.rec-card{min-height:410px}}
+
+
+
+/* v18 UX polish: cleaner needs, rankings and team chooser */
+.value-pill{color:#efffff!important;background:rgba(22,242,163,.11);border-color:rgba(22,242,163,.36)}
+.value-pill.hit,.value-pill.mega{color:#04110d!important;background:linear-gradient(135deg,#16f2a3,#55b7ff)!important;box-shadow:0 0 20px rgba(22,242,163,.18)!important}
+.team-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.team-head h2{margin-bottom:4px}.team-select{max-width:190px;flex:0 0 45%;border-color:rgba(85,183,255,.35);background:#0a1421}
+.slot.need{background:rgba(85,183,255,.10);border-color:rgba(85,183,255,.34);color:#d8efff}
+.slot.complete{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.09);color:#8190a5;opacity:.58}
+.slot.complete:before{content:'✓ ';color:var(--accent);font-weight:1000}.slot.pos-RB.need{border-color:rgba(22,242,163,.45);background:rgba(22,242,163,.10)}.slot.pos-WR.need{border-color:rgba(85,183,255,.45);background:rgba(85,183,255,.10)}.slot.pos-QB.need{border-color:rgba(255,209,102,.42);background:rgba(255,209,102,.10)}.slot.pos-TE.need{border-color:rgba(255,92,124,.42);background:rgba(255,92,124,.10)}
+.needs-card{grid-template-columns:1fr!important}.needs-card .player-name{display:flex;justify-content:space-between;gap:8px}.need-alert{font-size:11px;color:#d8efff;background:rgba(85,183,255,.10);border:1px solid rgba(85,183,255,.22);border-radius:999px;padding:4px 8px}
+.rank-clean-row{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(18,29,45,.98),rgba(8,15,25,.98));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:10px;margin-bottom:9px}
+.rank-main{min-width:0}.rank-player-line{display:flex;align-items:center;gap:8px;justify-content:space-between}.rank-name{font-size:16px;font-weight:1000;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rank-chip{font-size:11px;border-radius:999px;padding:5px 8px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:#b8c7da;font-weight:900}.rank-controls{display:grid;grid-template-columns:repeat(4, minmax(58px,1fr));gap:7px;margin-top:9px}.rank-controls label{font-size:9px;color:var(--muted);font-weight:1000;text-transform:uppercase;letter-spacing:.08em}.rank-controls input{padding:8px 7px;border-radius:11px;background:#0c1623;border-color:rgba(85,183,255,.25);font-size:13px}.movebox button{min-height:42px}
+.card .smallnote,.card p.muted{line-height:1.35}.news-links a{box-shadow:0 8px 20px rgba(22,242,163,.12)}
+@media(max-width:430px){.team-head{display:block}.team-select{max-width:none;width:100%;margin-top:10px}.rank-clean-row{grid-template-columns:64px 1fr}.rank-controls{grid-template-columns:repeat(2, minmax(74px,1fr))}.rank-player-line{display:block}.rank-name{white-space:normal}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <div class="brand-inner">
+      <div class="logo visual-logo" aria-label="D&T Draft HQ logo">
+        <svg viewBox="0 0 220 150" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="postGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe879"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+            <linearGradient id="ballGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb15f"/><stop offset=".55" stop-color="#b9531c"/><stop offset="1" stop-color="#5c220c"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="220" height="150" rx="28" fill="#07111d"/>
+          <path d="M22 113 C70 92 140 92 198 113" fill="none" stroke="#16f2a3" stroke-width="4" opacity=".45"/>
+          <path d="M40 116 h140" stroke="#55b7ff" stroke-width="2" opacity=".45" stroke-dasharray="10 8"/>
+          <g filter="url(#glow)" stroke="url(#postGrad)" stroke-width="10" stroke-linecap="round" fill="none">
+            <path d="M55 24 V75 H165 V24"/>
+            <path d="M110 75 V126"/>
+          </g>
+          <g transform="translate(78 20) rotate(-19 36 22)">
+            <path d="M4 22 C13 2 59 1 70 21 C58 43 16 43 4 22Z" fill="url(#ballGrad)" stroke="#fff2d8" stroke-width="2"/>
+            <path d="M36 8 v28" stroke="#fff2d8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M28 18 h17 M27 24 h19 M30 30 h14" stroke="#fff2d8" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <text x="110" y="101" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" fill="#f7fbff" stroke="#06111c" stroke-width="5" paint-order="stroke" letter-spacing="-4">D&amp;T</text>
+          <text x="110" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#16f2a3" letter-spacing="4">DRAFT HQ</text>
+        </svg>
+      </div>
+      <div><div class="kicker">Fantasy Draft HQ</div><h1>Duncan & Toplis<br>NFL Draft</h1><div class="sub">Original football-themed draft assistant • D&T league profile</div></div>
+    </div>
+  </header>
+  <nav class="nav" id="nav">
+    <button data-tab="draft" class="active"><span class="ico">🎯</span>Draft</button>
+    <button data-tab="board"><span class="ico">🏟️</span>Board</button>
+    <button data-tab="team"><span class="ico">🛡️</span>Team</button>
+    <button data-tab="needs"><span class="ico">📋</span>Needs</button>
+    <button data-tab="ranks"><span class="ico">📈</span>Ranks</button>
+    <button data-tab="news"><span class="ico">📰</span>News</button>
+    <button data-tab="settings"><span class="ico">⚙️</span>Set</button>
+  </nav>
+  <main>
+    <section id="draft" class="panel active">
+      <div class="grid">
+        <div class="card span2">
+          <div class="clock">
+            <div class="clock-main"><small>On the clock</small><b id="pickTitle">Pick 1</b><div class="pills"><span class="pill" id="roundPill">Round 1</span><span class="pill" id="teamPill">Team 1</span><span class="pill" id="nextMine">You pick at 1</span><span class="pill" id="draftedPill">0 drafted</span></div><div class="draft-actions"><button class="ghost mini" id="resetDraftTop">Reset draft</button></div></div>
+          </div>
+        </div>
+        <div class="card recommend span2" id="recommendation"></div>
+        <div class="card"><h3>My roster build</h3><div id="rosterStrip" class="roster-strip"></div><div id="rosterSummary" class="muted" style="margin-top:10px"></div></div>
+        <div class="card span2 available-card"><h3>Available players</h3><p class="muted compact-help">Value is shown directly beside the player when their ADP is better than the current pick. Bigger positive number = bigger fall/value.</p><div class="searchbar"><input id="search" placeholder="Search player or team"><select id="posFilter"><option value="ALL">All</option><option>RB</option><option>WR</option><option>QB</option><option>TE</option><option>K</option><option>DST</option></select></div><div id="playersList"></div><div class="available-actions"><button class="undo-primary" id="undoPickDraft">↶ Undo last pick</button></div></div>
+      </div>
+    </section>
+    <section id="board" class="panel"><div class="card"><h2>Draft Board</h2><div class="board-wrap"><table class="board" id="boardTable"></table></div></div></section>
+    <section id="team" class="panel"><div class="card"><div class="team-head"><div><h2 id="teamTitle">Team Roster</h2><p class="muted compact-help">Choose any team to view their lineup, drafted players and bye weeks.</p></div><select id="teamViewSelect" class="team-select"></select></div><div id="myPlayers"></div></div></section>
+    <section id="needs" class="panel"><div class="card"><h2>League Needs</h2><div id="needsList"></div></div></section>
+    <section id="ranks" class="panel"><div class="card"><h2>Rankings Editor</h2><p class="muted">Use the big ▲ / ▼ buttons to move players. Edits automatically feed recommendations, the board and available value.</p><div class="searchbar"><button class="primary" id="saveRanks">Save edits</button><button class="ghost" id="exportJson">Export JSON</button></div><label class="ghost" style="display:block;text-align:center;margin-bottom:10px">Import rankings CSV/JSON<input id="importFile" type="file" accept=".csv,.json" style="display:none"></label><div id="rankingsList"></div></div></section>
+    <section id="news" class="panel"><div class="card"><h2>Updates</h2><p class="muted">For live updates, import a fresh CSV before the draft. Browser security usually blocks direct scraping from ranking/news sites, so manual import is the reliable method.</p><div class="news-links"><a href="https://www.fantasypros.com/nfl/rankings/half-point-ppr-cheatsheets.php" target="_blank">FantasyPros</a><a href="https://www.espn.com/fantasy/football/" target="_blank">ESPN Fantasy</a><a href="https://www.nbcsports.com/fantasy/football/player-news" target="_blank">Player News</a><a href="https://www.rotowire.com/football/" target="_blank">RotoWire</a></div><textarea id="newsNotes" rows="6" placeholder="Add injury/news notes here..."></textarea></div></section>
+    <section id="settings" class="panel"><div class="card"><h2>Settings</h2>
+<p class="smallnote">Adjust league size, your pick, lineup settings and team names. These feed the draft board, team needs and recommendations.</p>
+<div class="settings-grid"><label>Teams<input id="teamsInput" type="number" min="4" max="20"></label><label>Rounds<input id="roundsInput" type="number" min="5" max="25"></label><label>Your draft slot<input id="myPickInput" type="number" min="1" max="20"></label></div>
+<h3 style="margin-top:16px">Starting lineup</h3><div class="lineup-grid">
+<label>QB<input id="lineupQB" type="number" min="0" max="3"></label><label>RB<input id="lineupRB" type="number" min="0" max="5"></label><label>WR<input id="lineupWR" type="number" min="0" max="5"></label><label>TE<input id="lineupTE" type="number" min="0" max="3"></label><label>FLEX<input id="lineupFLEX" type="number" min="0" max="5"></label><label>K<input id="lineupK" type="number" min="0" max="2"></label><label>DST<input id="lineupDST" type="number" min="0" max="2"></label><label>Bench<input id="lineupBN" type="number" min="0" max="15"></label>
+</div><p class="smallnote">FLEX counts RB/WR/TE only. Set K or DST to 0 if your league does not use them.</p>
+<h3 style="margin-top:16px">Team names</h3><div id="teamNameInputs" class="teamnames"></div>
+<div class="searchbar"><button class="primary" id="saveSettings">Save settings</button><button class="ghost" id="undoPick">Undo pick</button><button class="ghost" id="resetDraft">Reset draft</button></div></div></section>
+  </main><div class="footer-space"></div>
+</div>
+<div class="modal" id="playerModal"><div class="modal-card" id="modalBody"></div></div>
+<script>
+const DEFAULT_PLAYERS = [{"rank": 1, "dtRank": 1, "tier": 1, "name": "Bijan Robinson", "team": "ATL", "pos": "RB", "bye": "11", "adp": 2, "proj": 323.6, "notes": "D&T boost: RBs go early"}, {"rank": 2, "dtRank": 2, "tier": 1, "name": "Jahmyr Gibbs", "team": "DET", "pos": "RB", "bye": "6", "adp": 1, "proj": 322.3, "notes": "D&T boost: RBs go early"}, {"rank": 7, "dtRank": 3, "tier": 1, "name": "Christian McCaffrey", "team": "SF", "pos": "RB", "bye": "8", "adp": 6, "proj": 315.6, "notes": "D&T boost: RBs go early"}, {"rank": 12, "dtRank": 4, "tier": 2, "name": "Ashton Jeanty", "team": "LV", "pos": "RB", "bye": "13", "adp": 12, "proj": 308.8, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 8, "dtRank": 5, "tier": 2, "name": "Jonathan Taylor", "team": "IND", "pos": "RB", "bye": "13", "adp": 7, "proj": 314.2, "notes": "D&T boost: RBs go early"}, {"rank": 11, "dtRank": 6, "tier": 2, "name": "James Cook III", "team": "BUF", "pos": "RB", "bye": "7", "adp": 10, "proj": 310.1, "notes": "D&T boost: RBs go early"}, {"rank": 3, "dtRank": 7, "tier": 1, "name": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "bye": "6", "adp": 3, "proj": 313.9, "notes": "D&T room often lets WR value fall"}, {"rank": 4, "dtRank": 8, "tier": 1, "name": "Puka Nacua", "team": "LAR", "pos": "WR", "bye": "11", "adp": 4, "proj": 312.6, "notes": "D&T room often lets WR value fall"}, {"rank": 5, "dtRank": 9, "tier": 1, "name": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "bye": "11", "adp": 5, "proj": 311.2, "notes": "D&T room often lets WR value fall"}, {"rank": 14, "dtRank": 10, "tier": 2, "name": "De'Von Achane", "team": "MIA", "pos": "RB", "bye": "6", "adp": 14, "proj": 306.1, "notes": "D&T boost: RBs go early"}, {"rank": 6, "dtRank": 11, "tier": 1, "name": "Amon-Ra St. Brown", "team": "DET", "pos": "WR", "bye": "6", "adp": 8, "proj": 309.9, "notes": "D&T room often lets WR value fall"}, {"rank": 21, "dtRank": 12, "tier": 3, "name": "Omarion Hampton", "team": "LAC", "pos": "RB", "bye": "7", "adp": 15, "proj": 296.6, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 17, "dtRank": 13, "tier": 3, "name": "Chase Brown", "team": "CIN", "pos": "RB", "bye": "6", "adp": 17, "proj": 302.1, "notes": "D&T boost: RBs go early"}, {"rank": 9, "dtRank": 14, "tier": 2, "name": "CeeDee Lamb", "team": "DAL", "pos": "WR", "bye": "14", "adp": 11, "proj": 305.9, "notes": "D&T room often lets WR value fall"}, {"rank": 18, "dtRank": 15, "tier": 3, "name": "Saquon Barkley", "team": "PHI", "pos": "RB", "bye": "10", "adp": 13, "proj": 300.7, "notes": "D&T boost: RBs go early"}, {"rank": 10, "dtRank": 16, "tier": 2, "name": "Justin Jefferson", "team": "MIN", "pos": "WR", "bye": "6", "adp": 9, "proj": 304.5, "notes": "D&T room often lets WR value fall"}, {"rank": 13, "dtRank": 17, "tier": 2, "name": "Drake London", "team": "ATL", "pos": "WR", "bye": "11", "adp": 18, "proj": 300.4, "notes": "D&T room often lets WR value fall"}, {"rank": 16, "dtRank": 18, "tier": 3, "name": "Brock Bowers", "team": "LV", "pos": "TE", "bye": "13", "adp": 16, "proj": 278.4, "notes": ""}, {"rank": 23, "dtRank": 19, "tier": 3, "name": "Derrick Henry", "team": "BAL", "pos": "RB", "bye": "13", "adp": 22, "proj": 293.9, "notes": "D&T boost: RBs go early"}, {"rank": 15, "dtRank": 20, "tier": 2, "name": "Nico Collins", "team": "HOU", "pos": "WR", "bye": "8", "adp": 23, "proj": 297.8, "notes": "D&T room often lets WR value fall"}, {"rank": 25, "dtRank": 21, "tier": 3, "name": "Kenneth Walker III", "team": "KC", "pos": "RB", "bye": "5", "adp": 20, "proj": 291.2, "notes": "D&T boost: RBs go early"}, {"rank": 30, "dtRank": 22, "tier": 4, "name": "Jeremiyah Love", "team": "ARI", "pos": "RB", "bye": "14", "adp": 26, "proj": 284.5, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 19, "dtRank": 23, "tier": 3, "name": "A.J. Brown", "team": "NE", "pos": "WR", "bye": "11", "adp": 21, "proj": 292.4, "notes": "D&T room often lets WR value fall"}, {"rank": 22, "dtRank": 24, "tier": 3, "name": "Trey McBride", "team": "ARI", "pos": "TE", "bye": "14", "adp": 19, "proj": 270.3, "notes": ""}, {"rank": 20, "dtRank": 25, "tier": 3, "name": "George Pickens", "team": "DAL", "pos": "WR", "bye": "14", "adp": 25, "proj": 291.0, "notes": "D&T room often lets WR value fall"}, {"rank": 32, "dtRank": 26, "tier": 4, "name": "Kyren Williams", "team": "LAR", "pos": "RB", "bye": "11", "adp": 30, "proj": 281.8, "notes": "D&T boost: RBs go early"}, {"rank": 24, "dtRank": 27, "tier": 3, "name": "Chris Olave", "team": "NO", "pos": "WR", "bye": "8", "adp": 27, "proj": 285.6, "notes": "D&T room often lets WR value fall"}, {"rank": 27, "dtRank": 28, "tier": 3, "name": "Rashee Rice", "team": "KC", "pos": "WR", "bye": "5", "adp": 29, "proj": 281.6, "notes": "D&T room often lets WR value fall"}, {"rank": 28, "dtRank": 29, "tier": 4, "name": "Tetairoa McMillan", "team": "CAR", "pos": "WR", "bye": "5", "adp": 41, "proj": 280.2, "notes": "D&T room often lets WR value fall"}, {"rank": 37, "dtRank": 30, "tier": 4, "name": "Breece Hall", "team": "NYJ", "pos": "RB", "bye": "13", "adp": 31, "proj": 275.1, "notes": "D&T boost: RBs go early"}, {"rank": 29, "dtRank": 31, "tier": 4, "name": "DeVonta Smith", "team": "PHI", "pos": "WR", "bye": "10", "adp": 28, "proj": 278.9, "notes": "D&T room often lets WR value fall"}, {"rank": 38, "dtRank": 32, "tier": 4, "name": "Josh Jacobs", "team": "GB", "pos": "RB", "bye": "11", "adp": 39, "proj": 273.7, "notes": "D&T boost: RBs go early"}, {"rank": 31, "dtRank": 33, "tier": 4, "name": "Tee Higgins", "team": "CIN", "pos": "WR", "bye": "6", "adp": 37, "proj": 276.1, "notes": "D&T room often lets WR value fall"}, {"rank": 40, "dtRank": 34, "tier": 4, "name": "Javonte Williams", "team": "DAL", "pos": "RB", "bye": "14", "adp": 32, "proj": 271.0, "notes": "D&T boost: RBs go early"}, {"rank": 26, "dtRank": 35, "tier": 3, "name": "Josh Allen", "team": "BUF", "pos": "QB", "bye": "7", "adp": 24, "proj": 299.9, "notes": "D&T penalty: league waits at QB"}, {"rank": 35, "dtRank": 36, "tier": 4, "name": "Zay Flowers", "team": "BAL", "pos": "WR", "bye": "13", "adp": 36, "proj": 270.8, "notes": "D&T room often lets WR value fall"}, {"rank": 44, "dtRank": 37, "tier": 4, "name": "Travis Etienne Jr.", "team": "NO", "pos": "RB", "bye": "8", "adp": 33, "proj": 265.6, "notes": "D&T boost: RBs go early"}, {"rank": 36, "dtRank": 38, "tier": 4, "name": "Malik Nabers", "team": "NYG", "pos": "WR", "bye": "8", "adp": 35, "proj": 269.4, "notes": "D&T room often lets WR value fall"}, {"rank": 52, "dtRank": 39, "tier": 5, "name": "Quinshon Judkins", "team": "CLE", "pos": "RB", "bye": "11", "adp": 47, "proj": 254.8, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 39, "dtRank": 40, "tier": 4, "name": "Garrett Wilson", "team": "NYJ", "pos": "WR", "bye": "13", "adp": 43, "proj": 265.4, "notes": "D&T room often lets WR value fall"}, {"rank": 33, "dtRank": 41, "tier": 4, "name": "Lamar Jackson", "team": "BAL", "pos": "QB", "bye": "13", "adp": 42, "proj": 290.4, "notes": "D&T penalty: league waits at QB"}, {"rank": 34, "dtRank": 42, "tier": 4, "name": "Drake Maye", "team": "NE", "pos": "QB", "bye": "11", "adp": 57, "proj": 289.1, "notes": "D&T penalty: league waits at QB"}, {"rank": 41, "dtRank": 43, "tier": 4, "name": "Ladd McConkey", "team": "LAC", "pos": "WR", "bye": "7", "adp": 44, "proj": 262.6, "notes": "D&T room often lets WR value fall"}, {"rank": 42, "dtRank": 44, "tier": 4, "name": "Colston Loveland", "team": "CHI", "pos": "TE", "bye": "10", "adp": 34, "proj": 243.3, "notes": ""}, {"rank": 51, "dtRank": 45, "tier": 5, "name": "Cam Skattebo", "team": "NYG", "pos": "RB", "bye": "8", "adp": 40, "proj": 256.1, "notes": "D&T boost: RBs go early"}, {"rank": 43, "dtRank": 46, "tier": 4, "name": "Emeka Egbuka", "team": "TB", "pos": "WR", "bye": "10", "adp": 38, "proj": 259.9, "notes": "D&T room often lets WR value fall"}, {"rank": 57, "dtRank": 47, "tier": 5, "name": "TreVeyon Henderson", "team": "NE", "pos": "RB", "bye": "11", "adp": 53, "proj": 248.1, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 45, "dtRank": 48, "tier": 4, "name": "Terry McLaurin", "team": "WAS", "pos": "WR", "bye": "7", "adp": 51, "proj": 257.2, "notes": "D&T room often lets WR value fall"}, {"rank": 54, "dtRank": 49, "tier": 5, "name": "Bucky Irving", "team": "TB", "pos": "RB", "bye": "10", "adp": 59, "proj": 252.1, "notes": "D&T boost: RBs go early"}, {"rank": 55, "dtRank": 50, "tier": 5, "name": "D'Andre Swift", "team": "CHI", "pos": "RB", "bye": "10", "adp": 54, "proj": 250.8, "notes": "D&T boost: RBs go early"}, {"rank": 47, "dtRank": 51, "tier": 4, "name": "Jaylen Waddle", "team": "DEN", "pos": "WR", "bye": "10", "adp": 52, "proj": 254.6, "notes": "D&T room often lets WR value fall"}, {"rank": 48, "dtRank": 52, "tier": 4, "name": "Luther Burden III", "team": "CHI", "pos": "WR", "bye": "10", "adp": 45, "proj": 253.2, "notes": "D&T room often lets WR value fall"}, {"rank": 49, "dtRank": 53, "tier": 5, "name": "Davante Adams", "team": "LAR", "pos": "WR", "bye": "11", "adp": 55, "proj": 251.8, "notes": "D&T room often lets WR value fall"}, {"rank": 50, "dtRank": 54, "tier": 5, "name": "Jameson Williams", "team": "DET", "pos": "WR", "bye": "6", "adp": 58, "proj": 250.5, "notes": "D&T room often lets WR value fall"}, {"rank": 46, "dtRank": 55, "tier": 4, "name": "Joe Burrow", "team": "CIN", "pos": "QB", "bye": "6", "adp": 49, "proj": 272.9, "notes": "D&T penalty: league waits at QB"}, {"rank": 53, "dtRank": 56, "tier": 5, "name": "Mike Evans", "team": "SF", "pos": "WR", "bye": "8", "adp": 56, "proj": 246.4, "notes": "D&T room often lets WR value fall"}, {"rank": 63, "dtRank": 57, "tier": 5, "name": "David Montgomery", "team": "HOU", "pos": "RB", "bye": "8", "adp": 48, "proj": 239.9, "notes": "D&T boost: RBs go early"}, {"rank": 64, "dtRank": 58, "tier": 5, "name": "Bhayshul Tuten", "team": "JAC", "pos": "RB", "bye": "7", "adp": 60, "proj": 238.6, "notes": "D&T boost: RBs go early"}, {"rank": 56, "dtRank": 59, "tier": 5, "name": "Christian Watson", "team": "GB", "pos": "WR", "bye": "11", "adp": 64, "proj": 242.4, "notes": "D&T room often lets WR value fall"}, {"rank": 68, "dtRank": 60, "tier": 6, "name": "Jadarian Price", "team": "SEA", "pos": "RB", "bye": "11", "adp": 62, "proj": 233.2, "notes": "D&T boost: RBs go early"}, {"rank": 60, "dtRank": 61, "tier": 5, "name": "Tyler Warren", "team": "IND", "pos": "TE", "bye": "13", "adp": 50, "proj": 219.0, "notes": ""}, {"rank": 61, "dtRank": 62, "tier": 5, "name": "Rome Odunze", "team": "CHI", "pos": "WR", "bye": "10", "adp": 63, "proj": 235.6, "notes": "D&T room often lets WR value fall"}, {"rank": 70, "dtRank": 63, "tier": 6, "name": "Jaylen Warren", "team": "PIT", "pos": "RB", "bye": "9", "adp": 75, "proj": 230.5, "notes": "D&T boost: RBs go early"}, {"rank": 62, "dtRank": 64, "tier": 5, "name": "DJ Moore", "team": "BUF", "pos": "WR", "bye": "7", "adp": 46, "proj": 234.3, "notes": "D&T room often lets WR value fall"}, {"rank": 58, "dtRank": 65, "tier": 5, "name": "Jalen Hurts", "team": "PHI", "pos": "QB", "bye": "10", "adp": 65, "proj": 256.7, "notes": "D&T penalty: league waits at QB"}, {"rank": 65, "dtRank": 66, "tier": 5, "name": "Tucker Kraft", "team": "GB", "pos": "TE", "bye": "11", "adp": 69, "proj": 212.2, "notes": ""}, {"rank": 59, "dtRank": 67, "tier": 5, "name": "Jayden Daniels", "team": "WAS", "pos": "QB", "bye": "7", "adp": 61, "proj": 255.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 66, "dtRank": 68, "tier": 6, "name": "Carnell Tate", "team": "TEN", "pos": "WR", "bye": "9", "adp": 68, "proj": 228.9, "notes": "D&T room often lets WR value fall"}, {"rank": 76, "dtRank": 69, "tier": 6, "name": "Rhamondre Stevenson", "team": "NE", "pos": "RB", "bye": "11", "adp": 74, "proj": 222.4, "notes": "D&T boost: RBs go early"}, {"rank": 77, "dtRank": 70, "tier": 6, "name": "Tony Pollard", "team": "TEN", "pos": "RB", "bye": "9", "adp": 76, "proj": 221.1, "notes": "D&T boost: RBs go early"}, {"rank": 79, "dtRank": 71, "tier": 6, "name": "Chuba Hubbard", "team": "CAR", "pos": "RB", "bye": "5", "adp": 71, "proj": 218.3, "notes": "D&T boost: RBs go early"}, {"rank": 71, "dtRank": 72, "tier": 6, "name": "Alec Pierce", "team": "IND", "pos": "WR", "bye": "13", "adp": 85, "proj": 222.1, "notes": "D&T room often lets WR value fall"}, {"rank": 80, "dtRank": 73, "tier": 6, "name": "Rico Dowdle", "team": "PIT", "pos": "RB", "bye": "9", "adp": 84, "proj": 217.0, "notes": "D&T boost: RBs go early"}, {"rank": 72, "dtRank": 74, "tier": 6, "name": "Marvin Harrison Jr.", "team": "ARI", "pos": "WR", "bye": "14", "adp": 72, "proj": 220.8, "notes": "D&T room often lets WR value fall"}, {"rank": 87, "dtRank": 75, "tier": 6, "name": "RJ Harvey", "team": "DEN", "pos": "RB", "bye": "10", "adp": 81, "proj": 207.6, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 67, "dtRank": 76, "tier": 6, "name": "Caleb Williams", "team": "CHI", "pos": "QB", "bye": "10", "adp": 66, "proj": 244.6, "notes": "D&T penalty: league waits at QB"}, {"rank": 74, "dtRank": 77, "tier": 6, "name": "Harold Fannin Jr.", "team": "CLE", "pos": "TE", "bye": "11", "adp": 73, "proj": 200.1, "notes": ""}, {"rank": 75, "dtRank": 78, "tier": 6, "name": "DK Metcalf", "team": "PIT", "pos": "WR", "bye": "9", "adp": 86, "proj": 216.8, "notes": "D&T room often lets WR value fall"}, {"rank": 69, "dtRank": 79, "tier": 6, "name": "Justin Herbert", "team": "LAC", "pos": "QB", "bye": "7", "adp": 83, "proj": 241.8, "notes": "D&T penalty: league waits at QB"}, {"rank": 78, "dtRank": 80, "tier": 6, "name": "Courtland Sutton", "team": "DEN", "pos": "WR", "bye": "10", "adp": 87, "proj": 212.7, "notes": "D&T room often lets WR value fall"}, {"rank": 73, "dtRank": 81, "tier": 6, "name": "Trevor Lawrence", "team": "JAC", "pos": "QB", "bye": "7", "adp": 80, "proj": 236.4, "notes": "D&T penalty: league waits at QB"}, {"rank": 90, "dtRank": 82, "tier": 6, "name": "Kyle Monangai", "team": "CHI", "pos": "RB", "bye": "10", "adp": 90, "proj": 203.5, "notes": "D&T boost: RBs go early"}, {"rank": 82, "dtRank": 83, "tier": 6, "name": "Brian Thomas Jr.", "team": "JAC", "pos": "WR", "bye": "7", "adp": 67, "proj": 207.3, "notes": "D&T room often lets WR value fall"}, {"rank": 84, "dtRank": 84, "tier": 6, "name": "Kyle Pitts Sr.", "team": "ATL", "pos": "TE", "bye": "11", "adp": 77, "proj": 186.6, "notes": ""}, {"rank": 85, "dtRank": 85, "tier": 6, "name": "Sam LaPorta", "team": "DET", "pos": "TE", "bye": "6", "adp": 82, "proj": 185.2, "notes": ""}, {"rank": 94, "dtRank": 86, "tier": 6, "name": "Blake Corum", "team": "LAR", "pos": "RB", "bye": "11", "adp": 98, "proj": 198.1, "notes": "D&T boost: RBs go early"}, {"rank": 86, "dtRank": 87, "tier": 6, "name": "Chris Godwin Jr.", "team": "TB", "pos": "WR", "bye": "10", "adp": 92, "proj": 201.9, "notes": "D&T room often lets WR value fall"}, {"rank": 95, "dtRank": 88, "tier": 7, "name": "J.K. Dobbins", "team": "DEN", "pos": "RB", "bye": "10", "adp": 97, "proj": 196.8, "notes": "D&T boost: RBs go early"}, {"rank": 81, "dtRank": 89, "tier": 6, "name": "Dak Prescott", "team": "DAL", "pos": "QB", "bye": "14", "adp": 70, "proj": 225.6, "notes": "D&T penalty: league waits at QB"}, {"rank": 88, "dtRank": 90, "tier": 6, "name": "Jordyn Tyson", "team": "NO", "pos": "WR", "bye": "8", "adp": 79, "proj": 199.2, "notes": "D&T room often lets WR value fall"}, {"rank": 89, "dtRank": 91, "tier": 6, "name": "Michael Wilson", "team": "ARI", "pos": "WR", "bye": "14", "adp": 88, "proj": 197.8, "notes": "D&T room often lets WR value fall"}, {"rank": 83, "dtRank": 92, "tier": 6, "name": "Jaxson Dart", "team": "NYG", "pos": "QB", "bye": "8", "adp": 91, "proj": 222.9, "notes": "D&T penalty: league waits at QB"}, {"rank": 92, "dtRank": 93, "tier": 6, "name": "Parker Washington", "team": "JAC", "pos": "WR", "bye": "7", "adp": 78, "proj": 193.8, "notes": "D&T room often lets WR value fall"}, {"rank": 93, "dtRank": 94, "tier": 6, "name": "Makai Lemon", "team": "PHI", "pos": "WR", "bye": "10", "adp": 93, "proj": 192.4, "notes": "D&T room often lets WR value fall"}, {"rank": 104, "dtRank": 95, "tier": 7, "name": "Kenny Gainwell", "team": "TB", "pos": "RB", "bye": "10", "adp": 101, "proj": 184.6, "notes": "D&T boost: RBs go early"}, {"rank": 96, "dtRank": 96, "tier": 7, "name": "Michael Pittman Jr.", "team": "PIT", "pos": "WR", "bye": "9", "adp": 106, "proj": 188.4, "notes": "D&T room often lets WR value fall"}, {"rank": 97, "dtRank": 97, "tier": 7, "name": "Jakobi Meyers", "team": "JAC", "pos": "WR", "bye": "7", "adp": 110, "proj": 187.0, "notes": "D&T room often lets WR value fall"}, {"rank": 91, "dtRank": 98, "tier": 6, "name": "Brock Purdy", "team": "SF", "pos": "QB", "bye": "8", "adp": 99, "proj": 212.1, "notes": "D&T penalty: league waits at QB"}, {"rank": 107, "dtRank": 99, "tier": 7, "name": "Aaron Jones Sr.", "team": "MIN", "pos": "RB", "bye": "6", "adp": 121, "proj": 180.5, "notes": "D&T boost: RBs go early"}, {"rank": 100, "dtRank": 100, "tier": 7, "name": "Travis Kelce", "team": "KC", "pos": "TE", "bye": "5", "adp": 108, "proj": 165.0, "notes": ""}, {"rank": 101, "dtRank": 101, "tier": 7, "name": "Ricky Pearsall", "team": "SF", "pos": "WR", "bye": "8", "adp": 112, "proj": 181.6, "notes": "D&T room often lets WR value fall"}, {"rank": 111, "dtRank": 102, "tier": 7, "name": "Rachaad White", "team": "WAS", "pos": "RB", "bye": "7", "adp": 113, "proj": 175.1, "notes": "D&T boost: RBs go early"}, {"rank": 103, "dtRank": 103, "tier": 7, "name": "Quentin Johnston", "team": "LAC", "pos": "WR", "bye": "7", "adp": 95, "proj": 178.9, "notes": "D&T room often lets WR value fall"}, {"rank": 98, "dtRank": 104, "tier": 7, "name": "Patrick Mahomes II", "team": "KC", "pos": "QB", "bye": "5", "adp": 94, "proj": 202.7, "notes": "D&T penalty: league waits at QB"}, {"rank": 105, "dtRank": 105, "tier": 7, "name": "Wan'Dale Robinson", "team": "TEN", "pos": "WR", "bye": "9", "adp": 109, "proj": 176.2, "notes": "D&T room often lets WR value fall"}, {"rank": 99, "dtRank": 106, "tier": 7, "name": "Bo Nix", "team": "DEN", "pos": "QB", "bye": "10", "adp": 105, "proj": 201.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 106, "dtRank": 107, "tier": 7, "name": "Jordan Addison", "team": "MIN", "pos": "WR", "bye": "6", "adp": 107, "proj": 174.9, "notes": "D&T room often lets WR value fall"}, {"rank": 115, "dtRank": 108, "tier": 7, "name": "Jacory Croskey-Merritt", "team": "WAS", "pos": "RB", "bye": "7", "adp": 126, "proj": 169.8, "notes": "D&T boost: RBs go early"}, {"rank": 108, "dtRank": 109, "tier": 7, "name": "Dalton Kincaid", "team": "BUF", "pos": "TE", "bye": "7", "adp": 114, "proj": 154.2, "notes": ""}, {"rank": 102, "dtRank": 110, "tier": 7, "name": "Matthew Stafford", "team": "LAR", "pos": "QB", "bye": "11", "adp": 89, "proj": 197.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 120, "dtRank": 111, "tier": 7, "name": "Jordan Mason", "team": "MIN", "pos": "RB", "bye": "6", "adp": 119, "proj": 163.0, "notes": "D&T boost: RBs go early"}, {"rank": 112, "dtRank": 112, "tier": 7, "name": "Jayden Reed", "team": "GB", "pos": "WR", "bye": "11", "adp": 100, "proj": 166.8, "notes": "D&T room often lets WR value fall"}, {"rank": 113, "dtRank": 113, "tier": 7, "name": "Josh Downs", "team": "IND", "pos": "WR", "bye": "13", "adp": 111, "proj": 165.4, "notes": "D&T room often lets WR value fall"}, {"rank": 114, "dtRank": 114, "tier": 7, "name": "George Kittle", "team": "SF", "pos": "TE", "bye": "8", "adp": 96, "proj": 146.1, "notes": ""}, {"rank": 123, "dtRank": 115, "tier": 7, "name": "Tyrone Tracy Jr.", "team": "NYG", "pos": "RB", "bye": "8", "adp": 129, "proj": 158.9, "notes": "D&T boost: RBs go early"}, {"rank": 109, "dtRank": 116, "tier": 7, "name": "Jared Goff", "team": "DET", "pos": "QB", "bye": "6", "adp": 102, "proj": 187.8, "notes": "D&T penalty: league waits at QB"}, {"rank": 116, "dtRank": 117, "tier": 7, "name": "Jake Ferguson", "team": "DAL", "pos": "TE", "bye": "14", "adp": 116, "proj": 143.4, "notes": ""}, {"rank": 110, "dtRank": 118, "tier": 7, "name": "Kyler Murray", "team": "MIN", "pos": "QB", "bye": "6", "adp": 117, "proj": 186.5, "notes": "D&T penalty: league waits at QB"}, {"rank": 117, "dtRank": 119, "tier": 7, "name": "Dallas Goedert", "team": "PHI", "pos": "TE", "bye": "10", "adp": 118, "proj": 142.0, "notes": ""}, {"rank": 118, "dtRank": 120, "tier": 7, "name": "Isaiah Likely", "team": "NYG", "pos": "TE", "bye": "8", "adp": 104, "proj": 140.7, "notes": ""}, {"rank": 128, "dtRank": 121, "tier": 8, "name": "Chris Rodriguez Jr.", "team": "JAC", "pos": "RB", "bye": "7", "adp": 132, "proj": 152.2, "notes": "D&T boost: RBs go early"}, {"rank": 122, "dtRank": 122, "tier": 7, "name": "Xavier Worthy", "team": "KC", "pos": "WR", "bye": "5", "adp": 115, "proj": 153.3, "notes": "D&T room often lets WR value fall"}, {"rank": 132, "dtRank": 123, "tier": 8, "name": "Tyler Allgeier", "team": "ARI", "pos": "RB", "bye": "14", "adp": 153, "proj": 146.8, "notes": "D&T boost: RBs go early"}, {"rank": 124, "dtRank": 124, "tier": 7, "name": "Jayden Higgins", "team": "HOU", "pos": "WR", "bye": "8", "adp": 133, "proj": 150.6, "notes": "D&T room often lets WR value fall"}, {"rank": 133, "dtRank": 125, "tier": 8, "name": "Jonathon Brooks", "team": "CAR", "pos": "RB", "bye": "5", "adp": 103, "proj": 145.4, "notes": "D&T boost: RBs go early"}, {"rank": 134, "dtRank": 126, "tier": 8, "name": "Zach Charbonnet", "team": "SEA", "pos": "RB", "bye": "11", "adp": 147, "proj": 144.1, "notes": "D&T boost: RBs go early"}, {"rank": 119, "dtRank": 127, "tier": 7, "name": "Jordan Love", "team": "GB", "pos": "QB", "bye": "11", "adp": 120, "proj": 174.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 126, "dtRank": 128, "tier": 7, "name": "Khalil Shakir", "team": "BUF", "pos": "WR", "bye": "7", "adp": 131, "proj": 147.9, "notes": "D&T room often lets WR value fall"}, {"rank": 135, "dtRank": 129, "tier": 8, "name": "Woody Marks", "team": "HOU", "pos": "RB", "bye": "8", "adp": 138, "proj": 142.8, "notes": "D&T boost: RBs go early"}, {"rank": 127, "dtRank": 130, "tier": 8, "name": "Mark Andrews", "team": "BAL", "pos": "TE", "bye": "13", "adp": 122, "proj": 128.5, "notes": ""}, {"rank": 121, "dtRank": 131, "tier": 7, "name": "Baker Mayfield", "team": "TB", "pos": "QB", "bye": "10", "adp": 124, "proj": 171.6, "notes": "D&T penalty: league waits at QB"}, {"rank": 138, "dtRank": 132, "tier": 8, "name": "Isiah Pacheco", "team": "DET", "pos": "RB", "bye": "6", "adp": 146, "proj": 138.7, "notes": "D&T boost: RBs go early"}, {"rank": 130, "dtRank": 133, "tier": 8, "name": "Romeo Doubs", "team": "NE", "pos": "WR", "bye": "11", "adp": 127, "proj": 142.5, "notes": "D&T room often lets WR value fall"}, {"rank": 131, "dtRank": 134, "tier": 8, "name": "KC Concepcion", "team": "CLE", "pos": "WR", "bye": "11", "adp": 128, "proj": 141.1, "notes": "D&T room often lets WR value fall"}, {"rank": 125, "dtRank": 135, "tier": 7, "name": "Tyler Shough", "team": "NO", "pos": "QB", "bye": "8", "adp": 123, "proj": 166.2, "notes": "D&T penalty: league waits at QB"}, {"rank": 141, "dtRank": 136, "tier": 8, "name": "Tyjae Spears", "team": "TEN", "pos": "RB", "bye": "9", "adp": 151, "proj": 134.6, "notes": "D&T boost: RBs go early"}, {"rank": 142, "dtRank": 137, "tier": 8, "name": "Dylan Sampson", "team": "CLE", "pos": "RB", "bye": "11", "adp": 164, "proj": 133.3, "notes": "D&T boost: RBs go early"}, {"rank": 129, "dtRank": 138, "tier": 8, "name": "Malik Willis", "team": "MIA", "pos": "QB", "bye": "6", "adp": 130, "proj": 160.8, "notes": "D&T penalty: league waits at QB"}, {"rank": 136, "dtRank": 139, "tier": 8, "name": "Jalen Coker", "team": "CAR", "pos": "WR", "bye": "5", "adp": 136, "proj": 134.4, "notes": "D&T room often lets WR value fall"}, {"rank": 137, "dtRank": 140, "tier": 8, "name": "Matthew Golden", "team": "GB", "pos": "WR", "bye": "11", "adp": 125, "proj": 133.0, "notes": "D&T room often lets WR value fall"}, {"rank": 147, "dtRank": 141, "tier": 8, "name": "Alvin Kamara", "team": "NO", "pos": "RB", "bye": "8", "adp": 160, "proj": 126.5, "notes": "D&T boost: RBs go early"}, {"rank": 140, "dtRank": 142, "tier": 8, "name": "Juwan Johnson", "team": "NO", "pos": "TE", "bye": "8", "adp": 140, "proj": 111.0, "notes": ""}, {"rank": 150, "dtRank": 143, "tier": 8, "name": "Brian Robinson Jr.", "team": "ATL", "pos": "RB", "bye": "11", "adp": 162, "proj": 122.5, "notes": "D&T boost: RBs go early"}, {"rank": 151, "dtRank": 144, "tier": 8, "name": "Keaton Mitchell", "team": "LAC", "pos": "RB", "bye": "7", "adp": 148, "proj": 121.1, "notes": "D&T boost: RBs go early"}, {"rank": 144, "dtRank": 145, "tier": 8, "name": "Brenton Strange", "team": "JAC", "pos": "TE", "bye": "7", "adp": 139, "proj": 105.6, "notes": ""}, {"rank": 145, "dtRank": 146, "tier": 8, "name": "Hunter Henry", "team": "NE", "pos": "TE", "bye": "11", "adp": 144, "proj": 104.2, "notes": ""}, {"rank": 154, "dtRank": 147, "tier": 8, "name": "Tank Bigsby", "team": "PHI", "pos": "RB", "bye": "10", "adp": 167, "proj": 117.1, "notes": "D&T boost: RBs go early"}, {"rank": 139, "dtRank": 148, "tier": 8, "name": "C.J. Stroud", "team": "HOU", "pos": "QB", "bye": "8", "adp": 141, "proj": 147.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 146, "dtRank": 149, "tier": 8, "name": "Oronde Gadsden II", "team": "LAC", "pos": "TE", "bye": "7", "adp": 142, "proj": 102.9, "notes": ""}, {"rank": 156, "dtRank": 150, "tier": 8, "name": "Jonah Coleman", "team": "DEN", "pos": "RB", "bye": "10", "adp": 154, "proj": 114.4, "notes": "D&T boost: RBs go early"}, {"rank": 148, "dtRank": 151, "tier": 8, "name": "Rashid Shaheed", "team": "SEA", "pos": "WR", "bye": "11", "adp": 135, "proj": 118.2, "notes": "D&T room often lets WR value fall"}, {"rank": 143, "dtRank": 152, "tier": 8, "name": "Sam Darnold", "team": "SEA", "pos": "QB", "bye": "11", "adp": 134, "proj": 141.9, "notes": "D&T penalty: league waits at QB"}, {"rank": 152, "dtRank": 153, "tier": 8, "name": "Jauan Jennings", "team": "MIN", "pos": "WR", "bye": "6", "adp": 157, "proj": 112.8, "notes": "D&T room often lets WR value fall"}, {"rank": 153, "dtRank": 154, "tier": 8, "name": "Jerry Jeudy", "team": "CLE", "pos": "WR", "bye": "11", "adp": 171, "proj": 111.4, "notes": "D&T room often lets WR value fall"}, {"rank": 162, "dtRank": 155, "tier": 8, "name": "Braelon Allen", "team": "NYJ", "pos": "RB", "bye": "13", "adp": 195, "proj": 106.3, "notes": "D&T boost: RBs go early"}, {"rank": 155, "dtRank": 156, "tier": 8, "name": "Omar Cooper Jr.", "team": "NYJ", "pos": "WR", "bye": "13", "adp": 159, "proj": 108.8, "notes": "D&T room often lets WR value fall"}, {"rank": 164, "dtRank": 157, "tier": 8, "name": "Emanuel Wilson", "team": "SEA", "pos": "RB", "bye": "11", "adp": 204, "proj": 103.6, "notes": "D&T boost: RBs go early"}, {"rank": 149, "dtRank": 158, "tier": 8, "name": "Cam Ward", "team": "TEN", "pos": "QB", "bye": "9", "adp": 145, "proj": 133.8, "notes": "D&T penalty: league waits at QB"}, {"rank": 157, "dtRank": 159, "tier": 8, "name": "Denzel Boston", "team": "CLE", "pos": "WR", "bye": "11", "adp": 161, "proj": 106.0, "notes": "D&T room often lets WR value fall"}, {"rank": 158, "dtRank": 160, "tier": 8, "name": "Chig Okonkwo", "team": "WAS", "pos": "TE", "bye": "7", "adp": 137, "proj": 86.7, "notes": ""}, {"rank": 167, "dtRank": 161, "tier": 9, "name": "James Conner", "team": "ARI", "pos": "RB", "bye": "14", "adp": 219, "proj": 99.5, "notes": "D&T boost: RBs go early"}, {"rank": 161, "dtRank": 162, "tier": 8, "name": "Jalen McMillan", "team": "TB", "pos": "WR", "bye": "10", "adp": 155, "proj": 100.6, "notes": "D&T room often lets WR value fall"}, {"rank": 163, "dtRank": 163, "tier": 8, "name": "Dalton Schultz", "team": "HOU", "pos": "TE", "bye": "8", "adp": 163, "proj": 79.9, "notes": ""}, {"rank": 172, "dtRank": 164, "tier": 9, "name": "Kimani Vidal", "team": "LAC", "pos": "RB", "bye": "7", "adp": 205, "proj": 92.8, "notes": "D&T boost: RBs go early"}, {"rank": 165, "dtRank": 165, "tier": 9, "name": "Adonai Mitchell", "team": "NYJ", "pos": "WR", "bye": "13", "adp": 189, "proj": 95.2, "notes": "D&T room often lets WR value fall"}, {"rank": 159, "dtRank": 166, "tier": 8, "name": "Daniel Jones", "team": "IND", "pos": "QB", "bye": "13", "adp": 150, "proj": 120.3, "notes": "D&T penalty: league waits at QB"}, {"rank": 166, "dtRank": 167, "tier": 9, "name": "Travis Hunter", "team": "JAC", "pos": "WR", "bye": "7", "adp": 203, "proj": 93.9, "notes": "D&T room often lets WR value fall"}, {"rank": 160, "dtRank": 168, "tier": 8, "name": "Bryce Young", "team": "CAR", "pos": "QB", "bye": "5", "adp": 156, "proj": 119.0, "notes": "D&T penalty: league waits at QB"}, {"rank": 168, "dtRank": 169, "tier": 9, "name": "Kayshon Boutte", "team": "NE", "pos": "WR", "bye": "11", "adp": 197, "proj": 91.2, "notes": "D&T room often lets WR value fall"}, {"rank": 171, "dtRank": 170, "tier": 9, "name": "Houston Texans", "team": "HOU", "pos": "DST", "bye": "8", "adp": 171, "proj": 79.1, "notes": ""}, {"rank": 169, "dtRank": 171, "tier": 9, "name": "Tre' Harris", "team": "LAC", "pos": "WR", "bye": "7", "adp": 187, "proj": 89.8, "notes": "D&T room often lets WR value fall"}, {"rank": 170, "dtRank": 172, "tier": 9, "name": "Tre Tucker", "team": "LV", "pos": "WR", "bye": "13", "adp": 166, "proj": 88.5, "notes": "D&T room often lets WR value fall"}, {"rank": 179, "dtRank": 173, "tier": 9, "name": "Sean Tucker", "team": "TB", "pos": "RB", "bye": "10", "adp": 180, "proj": 83.3, "notes": "D&T boost: RBs go early"}, {"rank": 173, "dtRank": 174, "tier": 9, "name": "Ryan Flournoy", "team": "DAL", "pos": "WR", "bye": "14", "adp": 188, "proj": 84.4, "notes": "D&T room often lets WR value fall"}, {"rank": 174, "dtRank": 175, "tier": 9, "name": "Troy Franklin", "team": "DEN", "pos": "WR", "bye": "10", "adp": 228, "proj": 83.1, "notes": "D&T room often lets WR value fall"}, {"rank": 183, "dtRank": 176, "tier": 9, "name": "Emmett Johnson", "team": "KC", "pos": "RB", "bye": "5", "adp": 186, "proj": 77.9, "notes": "D&T boost: RBs go early"}, {"rank": 175, "dtRank": 177, "tier": 9, "name": "Kenyon Sadiq", "team": "NYJ", "pos": "TE", "bye": "13", "adp": 149, "proj": 63.7, "notes": ""}, {"rank": 176, "dtRank": 178, "tier": 9, "name": "T.J. Hockenson", "team": "MIN", "pos": "TE", "bye": "6", "adp": 152, "proj": 62.4, "notes": ""}, {"rank": 177, "dtRank": 179, "tier": 9, "name": "AJ Barner", "team": "SEA", "pos": "TE", "bye": "11", "adp": 176, "proj": 61.0, "notes": ""}, {"rank": 178, "dtRank": 180, "tier": 9, "name": "Stefon Diggs", "team": "FA", "pos": "WR", "bye": "-", "adp": 143, "proj": 77.7, "notes": "D&T room often lets WR value fall"}, {"rank": 181, "dtRank": 181, "tier": 9, "name": "Denver Broncos", "team": "DEN", "pos": "DST", "bye": "10", "adp": 181, "proj": 65.6, "notes": ""}, {"rank": 180, "dtRank": 182, "tier": 9, "name": "Calvin Ridley", "team": "TEN", "pos": "WR", "bye": "9", "adp": 174, "proj": 75.0, "notes": "D&T room often lets WR value fall"}, {"rank": 189, "dtRank": 183, "tier": 9, "name": "Ray Davis", "team": "BUF", "pos": "RB", "bye": "7", "adp": 200, "proj": 69.8, "notes": "D&T boost: RBs go early"}, {"rank": 184, "dtRank": 184, "tier": 9, "name": "Seattle Seahawks", "team": "SEA", "pos": "DST", "bye": "11", "adp": 184, "proj": 61.6, "notes": ""}, {"rank": 190, "dtRank": 185, "tier": 9, "name": "Mike Washington Jr.", "team": "LV", "pos": "RB", "bye": "13", "adp": 190, "proj": 68.5, "notes": "D&T boost: RBs go early"}, {"rank": 182, "dtRank": 186, "tier": 9, "name": "Isaac TeSlaa", "team": "DET", "pos": "WR", "bye": "6", "adp": 178, "proj": 72.3, "notes": "D&T room often lets WR value fall"}, {"rank": 185, "dtRank": 187, "tier": 9, "name": "Los Angeles Rams", "team": "LAR", "pos": "DST", "bye": "11", "adp": 185, "proj": 60.2, "notes": ""}, {"rank": 198, "dtRank": 188, "tier": 9, "name": "Nicholas Singleton", "team": "TEN", "pos": "RB", "bye": "9", "adp": 181, "proj": 57.7, "notes": "D&T boost: RBs go early; D&T boost: rookie RB hype"}, {"rank": 188, "dtRank": 189, "tier": 9, "name": "Philadelphia Eagles", "team": "PHI", "pos": "DST", "bye": "10", "adp": 188, "proj": 56.2, "notes": ""}, {"rank": 186, "dtRank": 190, "tier": 9, "name": "Deebo Samuel Sr.", "team": "FA", "pos": "WR", "bye": "-", "adp": 170, "proj": 66.9, "notes": "D&T room often lets WR value fall"}, {"rank": 187, "dtRank": 191, "tier": 9, "name": "Jaylin Noel", "team": "HOU", "pos": "WR", "bye": "8", "adp": 234, "proj": 65.5, "notes": "D&T room often lets WR value fall"}, {"rank": 192, "dtRank": 192, "tier": 9, "name": "Pittsburgh Steelers", "team": "PIT", "pos": "DST", "bye": "9", "adp": 192, "proj": 50.8, "notes": ""}, {"rank": 193, "dtRank": 193, "tier": 9, "name": "Jacksonville Jaguars", "team": "JAC", "pos": "DST", "bye": "7", "adp": 193, "proj": 49.4, "notes": ""}, {"rank": 191, "dtRank": 194, "tier": 9, "name": "Brandon Aiyuk", "team": "SF", "pos": "WR", "bye": "8", "adp": 177, "proj": 60.1, "notes": "D&T room often lets WR value fall"}, {"rank": 194, "dtRank": 195, "tier": 9, "name": "Darnell Mooney", "team": "NYG", "pos": "WR", "bye": "8", "adp": 214, "proj": 56.1, "notes": "D&T room often lets WR value fall"}, {"rank": 197, "dtRank": 196, "tier": 9, "name": "Brandon Aubrey", "team": "DAL", "pos": "K", "bye": "14", "adp": 197, "proj": 44.0, "notes": ""}, {"rank": 196, "dtRank": 197, "tier": 9, "name": "Pat Bryant", "team": "DEN", "pos": "WR", "bye": "10", "adp": 239, "proj": 53.4, "notes": "D&T room often lets WR value fall"}, {"rank": 199, "dtRank": 198, "tier": 9, "name": "New England Patriots", "team": "NE", "pos": "DST", "bye": "11", "adp": 199, "proj": 41.3, "notes": ""}, {"rank": 201, "dtRank": 199, "tier": 9, "name": "Minnesota Vikings", "team": "MIN", "pos": "DST", "bye": "6", "adp": 201, "proj": 38.6, "notes": ""}, {"rank": 200, "dtRank": 200, "tier": 9, "name": "Jalen Nailor", "team": "LV", "pos": "WR", "bye": "13", "adp": 158, "proj": 48.0, "notes": "D&T room often lets WR value fall"}, {"rank": 203, "dtRank": 201, "tier": 9, "name": "Cameron Dicker", "team": "LAC", "pos": "K", "bye": "7", "adp": 203, "proj": 35.9, "notes": ""}, {"rank": 195, "dtRank": 202, "tier": 9, "name": "Jacoby Brissett", "team": "ARI", "pos": "QB", "bye": "14", "adp": 169, "proj": 71.8, "notes": "D&T penalty: league waits at QB"}, {"rank": 202, "dtRank": 203, "tier": 9, "name": "Gunnar Helm", "team": "TEN", "pos": "TE", "bye": "9", "adp": 179, "proj": 35, "notes": ""}, {"rank": 205, "dtRank": 204, "tier": 9, "name": "Ka'imi Fairbairn", "team": "HOU", "pos": "K", "bye": "8", "adp": 205, "proj": 35, "notes": ""}, {"rank": 206, "dtRank": 205, "tier": 9, "name": "Los Angeles Chargers", "team": "LAC", "pos": "DST", "bye": "7", "adp": 206, "proj": 35, "notes": ""}, {"rank": 204, "dtRank": 206, "tier": 9, "name": "De'Zhaun Stribling", "team": "SF", "pos": "WR", "bye": "8", "adp": 194, "proj": 42.6, "notes": "D&T room often lets WR value fall"}, {"rank": 207, "dtRank": 207, "tier": 9, "name": "Jason Myers", "team": "SEA", "pos": "K", "bye": "11", "adp": 207, "proj": 35, "notes": ""}, {"rank": 214, "dtRank": 208, "tier": 10, "name": "Jaylen Wright", "team": "MIA", "pos": "RB", "bye": "6", "adp": 230, "proj": 36.1, "notes": "D&T boost: RBs go early"}, {"rank": 209, "dtRank": 209, "tier": 10, "name": "Cam Little", "team": "JAC", "pos": "K", "bye": "7", "adp": 209, "proj": 35, "notes": ""}, {"rank": 215, "dtRank": 210, "tier": 10, "name": "Kaytron Allen", "team": "WAS", "pos": "RB", "bye": "7", "adp": 196, "proj": 35, "notes": "D&T boost: RBs go early"}, {"rank": 208, "dtRank": 211, "tier": 10, "name": "Malik Washington", "team": "MIA", "pos": "WR", "bye": "6", "adp": 185, "proj": 37.2, "notes": "D&T room often lets WR value fall"}, {"rank": 210, "dtRank": 212, "tier": 10, "name": "Chimere Dike", "team": "TEN", "pos": "WR", "bye": "9", "adp": 258, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 211, "dtRank": 213, "tier": 10, "name": "Antonio Williams", "team": "WAS", "pos": "WR", "bye": "7", "adp": 172, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 212, "dtRank": 214, "tier": 10, "name": "David Njoku", "team": "LAC", "pos": "TE", "bye": "7", "adp": 183, "proj": 35, "notes": ""}, {"rank": 213, "dtRank": 215, "tier": 10, "name": "Terrance Ferguson", "team": "LAR", "pos": "TE", "bye": "11", "adp": 201, "proj": 35, "notes": ""}, {"rank": 217, "dtRank": 216, "tier": 10, "name": "Eddy Pineiro", "team": "SF", "pos": "K", "bye": "8", "adp": 217, "proj": 35, "notes": ""}, {"rank": 218, "dtRank": 217, "tier": 10, "name": "Tyler Loop", "team": "BAL", "pos": "K", "bye": "13", "adp": 218, "proj": 35, "notes": ""}, {"rank": 216, "dtRank": 218, "tier": 10, "name": "Pat Freiermuth", "team": "PIT", "pos": "TE", "bye": "9", "adp": 192, "proj": 35, "notes": ""}, {"rank": 219, "dtRank": 219, "tier": 10, "name": "Green Bay Packers", "team": "GB", "pos": "DST", "bye": "11", "adp": 219, "proj": 35, "notes": ""}, {"rank": 220, "dtRank": 220, "tier": 10, "name": "Kansas City Chiefs", "team": "KC", "pos": "DST", "bye": "5", "adp": 220, "proj": 35, "notes": ""}, {"rank": 221, "dtRank": 221, "tier": 10, "name": "Baltimore Ravens", "team": "BAL", "pos": "DST", "bye": "13", "adp": 221, "proj": 35, "notes": ""}, {"rank": 229, "dtRank": 222, "tier": 10, "name": "Ollie Gordon II", "team": "MIA", "pos": "RB", "bye": "6", "adp": 255, "proj": 35, "notes": "D&T boost: RBs go early"}, {"rank": 222, "dtRank": 223, "tier": 10, "name": "Rashod Bateman", "team": "BAL", "pos": "WR", "bye": "13", "adp": 243, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 223, "dtRank": 224, "tier": 10, "name": "Dontayvion Wicks", "team": "PHI", "pos": "WR", "bye": "10", "adp": 209, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 224, "dtRank": 225, "tier": 10, "name": "Cade Otton", "team": "TB", "pos": "TE", "bye": "10", "adp": 182, "proj": 35, "notes": ""}, {"rank": 227, "dtRank": 226, "tier": 10, "name": "Evan McPherson", "team": "CIN", "pos": "K", "bye": "6", "adp": 227, "proj": 35, "notes": ""}, {"rank": 225, "dtRank": 227, "tier": 10, "name": "Tank Dell", "team": "HOU", "pos": "WR", "bye": "8", "adp": 193, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 228, "dtRank": 228, "tier": 10, "name": "Cairo Santos", "team": "CHI", "pos": "K", "bye": "10", "adp": 228, "proj": 35, "notes": ""}, {"rank": 226, "dtRank": 229, "tier": 10, "name": "Ted Hurst III", "team": "TB", "pos": "WR", "bye": "10", "adp": 221, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 230, "dtRank": 230, "tier": 10, "name": "Detroit Lions", "team": "DET", "pos": "DST", "bye": "6", "adp": 230, "proj": 35, "notes": ""}, {"rank": 236, "dtRank": 231, "tier": 10, "name": "MarShawn Lloyd", "team": "GB", "pos": "RB", "bye": "11", "adp": 206, "proj": 35, "notes": "D&T boost: RBs go early"}, {"rank": 231, "dtRank": 232, "tier": 10, "name": "Cleveland Browns", "team": "CLE", "pos": "DST", "bye": "11", "adp": 231, "proj": 35, "notes": ""}, {"rank": 232, "dtRank": 233, "tier": 10, "name": "Andy Borregales", "team": "NE", "pos": "K", "bye": "11", "adp": 232, "proj": 35, "notes": ""}, {"rank": 234, "dtRank": 234, "tier": 10, "name": "Elic Ayomanor", "team": "TEN", "pos": "WR", "bye": "9", "adp": 279, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 237, "dtRank": 235, "tier": 10, "name": "Jake Bates", "team": "DET", "pos": "K", "bye": "6", "adp": 237, "proj": 35, "notes": ""}, {"rank": 235, "dtRank": 236, "tier": 10, "name": "Cooper Kupp", "team": "SEA", "pos": "WR", "bye": "11", "adp": 222, "proj": 35, "notes": "D&T room often lets WR value fall"}, {"rank": 239, "dtRank": 237, "tier": 10, "name": "Buffalo Bills", "team": "BUF", "pos": "DST", "bye": "7", "adp": 239, "proj": 35, "notes": ""}, {"rank": 246, "dtRank": 238, "tier": 10, "name": "Justice Hill", "team": "BAL", "pos": "RB", "bye": "13", "adp": 210, "proj": 35, "notes": "D&T boost: RBs go early"}, {"rank": 233, "dtRank": 239, "tier": 10, "name": "Geno Smith", "team": "NYJ", "pos": "QB", "bye": "13", "adp": 173, "proj": 35, "notes": "D&T penalty: league waits at QB"}, {"rank": 240, "dtRank": 240, "tier": 10, "name": "Germie Bernard", "team": "PIT", "pos": "WR", "bye": "9", "adp": 202, "proj": 35, "notes": "D&T room often lets WR value fall"}];
+const STORE='dt_draft_hq_v2';
+let state = load() || {players: DEFAULT_PLAYERS, drafted: [], settings:{teams:14, rounds:15, myPick:1, lineup:{QB:1,RB:2,WR:2,TE:1,FLEX:1,K:1,DST:1,BN:6}, teamNames:[]}};
+function normaliseState(){state.settings=state.settings||{}; state.settings.teams=+state.settings.teams||14; state.settings.rounds=+state.settings.rounds||15; state.settings.myPick=+state.settings.myPick||1; state.settings.lineup=Object.assign({QB:1,RB:2,WR:2,TE:1,FLEX:1,K:1,DST:1,BN:6}, state.settings.lineup||{}); state.settings.teamNames=Array.from({length:state.settings.teams},(_,i)=>(state.settings.teamNames&&state.settings.teamNames[i])||`Team ${i+1}`); state.settings.viewTeam=Math.min(state.settings.teams, Math.max(1, +(state.settings.viewTeam||state.settings.myPick||1))); state.players.forEach(p=>{if(!p.id)p.id=p.name;});}
+normaliseState();
+function load(){try{return JSON.parse(localStorage.getItem(STORE));}catch(e){return null}}
+function save(){localStorage.setItem(STORE, JSON.stringify(state));}
+const $=id=>document.getElementById(id);
+function basePos(p){return (p.pos||'').replace(/[0-9]/g,'').toUpperCase();}
+function currentPick(){return state.drafted.length+1;}
+function roundOf(pick){return Math.ceil(pick/state.settings.teams);}
+function teamForPick(pick){let t=state.settings.teams, r=roundOf(pick), idx=(pick-1)%t; return r%2===1?idx+1:t-idx;}
+function pickAt(round,team){let t=state.settings.teams; return round%2===1?(round-1)*t+team:(round-1)*t+(t-team+1);}
+function draftedIds(){return new Set(state.drafted.map(d=>d.id));}
+function available(){let s=draftedIds(); return state.players.filter(p=>!s.has(p.id||p.name)).sort((a,b)=>(+a.dtRank||999)-(+b.dtRank||999));}
+function playerId(p){return String(p.id||p.name);}
+function safeId(p){return playerId(p).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function teamName(n){return (state.settings.teamNames&&state.settings.teamNames[n-1])||`Team ${n}`;}
+state.players.forEach(p=>{if(!p.id)p.id=p.name;});
+function myPicks(){return state.drafted.filter(d=>d.team===+state.settings.myPick).map(d=>d.player);}
+function counts(players=myPicks()){let c={QB:0,RB:0,WR:0,TE:0,K:0,DST:0,FLEX:0}; players.forEach(p=>{let pos=basePos(p); if(c[pos]!=null)c[pos]++; if(['RB','WR','TE'].includes(pos))c.FLEX++;}); return c;}
+function lineup(){return state.settings.lineup||{QB:1,RB:2,WR:2,TE:1,FLEX:1,K:1,DST:1,BN:6};}
+function starterNeed(pos,c=counts()){let l=lineup(); if(pos==='QB')return Math.max(0,(+l.QB||0)-c.QB); if(pos==='RB')return Math.max(0,(+l.RB||0)-c.RB); if(pos==='WR')return Math.max(0,(+l.WR||0)-c.WR); if(pos==='TE')return Math.max(0,(+l.TE||0)-c.TE); if(pos==='K')return Math.max(0,(+l.K||0)-c.K); if(pos==='DST')return Math.max(0,(+l.DST||0)-c.DST); return 0;}
+function flexNeed(c=counts()){let l=lineup(); let starters=(+l.RB||0)+(+l.WR||0)+(+l.TE||0)+(+l.FLEX||0); return Math.max(0,starters-c.FLEX);}
+function rosterNeedScore(p){
+  let c=counts(), pos=basePos(p), pick=currentPick();
+  if(pos==='QB') return starterNeed('QB',c)>0 ? (pick>=55?20:pick>=38?8:-22) : -42;
+  if(pos==='TE') return starterNeed('TE',c)>0 ? (pick>=18?15:5) : (flexNeed(c)>0?4:-12);
+  if(pos==='RB') return starterNeed('RB',c)>0 ? 23 : (flexNeed(c)>0?10:-7);
+  if(pos==='WR') return starterNeed('WR',c)>0 ? 21 : (flexNeed(c)>0?11:-6);
+  if(pos==='K') return starterNeed('K',c)>0 && pick>=(state.settings.teams*(state.settings.rounds-3)) ? 4 : -50;
+  if(pos==='DST') return starterNeed('DST',c)>0 && pick>=(state.settings.teams*(state.settings.rounds-4)) ? 5 : -48;
+  return -25;
+}
+function samePosNext(p){let av=available().filter(x=>basePos(x)===basePos(p) && playerId(x)!==playerId(p)).sort((a,b)=>(+a.dtRank)-(+b.dtRank)); return av[0];}
+function tierCliffInfo(p){
+  let av=available().filter(x=>basePos(x)===basePos(p)).sort((a,b)=>(+a.dtRank)-(+b.dtRank));
+  let i=av.findIndex(x=>playerId(x)===playerId(p));
+  if(i<0)return {score:0,picksAway:null,next:null};
+  let nextDifferent=av.slice(i+1).find(x=>+x.tier>+p.tier);
+  if(!nextDifferent)return {score:0,picksAway:null,next:null};
+  let picksAway=av.indexOf(nextDifferent)-i;
+  let score=picksAway<=1?18:picksAway<=3?11:picksAway<=6?5:1;
+  return {score,picksAway,next:nextDifferent};
+}
+function tierCliffScore(p){return tierCliffInfo(p).score;}
+function leagueTendency(p){let pos=basePos(p); if(pos==='RB')return 8; if(pos==='WR')return 5; if(pos==='QB')return currentPick()<70?-34:-10; if(pos==='TE')return (+p.tier<=2?6:0); return -30;}
+function picksUntilMine(){let pick=currentPick(), next=findNextMyPick(pick+1); return next?Math.max(0,next-pick):state.settings.teams;}
+function teamsBetweenNowAndMine(){
+  let pick=currentPick(), max=state.settings.teams*state.settings.rounds, next=findNextMyPick(pick+1)||Math.min(max,pick+state.settings.teams);
+  let teams=[]; for(let i=pick+1;i<=Math.min(max,next);i++){let tm=teamForPick(i); if(tm!==+state.settings.myPick && !teams.includes(tm))teams.push(tm);} return teams;
+}
+function teamCounts(tm){return counts(state.drafted.filter(d=>d.team===tm).map(d=>d.player));}
+function teamNeedsPosition(tm,pos){
+  let c=teamCounts(tm);
+  if(['RB','WR','TE'].includes(pos)) return starterNeed(pos,c)>0 || flexNeed(c)>0;
+  return starterNeed(pos,c)>0;
+}
+function otherTeamDemand(pos){
+  let teams=teamsBetweenNowAndMine(); if(!teams.length)return 0;
+  let needy=teams.filter(tm=>teamNeedsPosition(tm,pos)).length;
+  let pct=needy/teams.length;
+  let boost=Math.round(pct*18);
+  if(pos==='RB') boost+=4; // your league attacks RB early
+  if(pos==='QB' && currentPick()<70) boost-=12; // your league is QB-patient
+  return Math.max(-15,boost);
+}
+function likelyTargetedText(pos){let teams=teamsBetweenNowAndMine(), needy=teams.filter(tm=>teamNeedsPosition(tm,pos)).length; let total=teams.length||0; if(total && needy===total)return `All ${total} teams ahead of your next turn need ${pos}.`; if(needy===0)return `No teams ahead of your next turn show a clear ${pos} need.`; return `${needy} of ${total} teams ahead of your next turn need ${pos}.`; }
+function bpaScore(p){
+  let dt=+p.dtRank||+p.rank||999, pick=currentPick();
+  // Best-player-available stays powerful. If a top-ranked player falls, they should dominate recommendations.
+  return Math.max(0,140-(dt-pick)*5.5);
+}
+function valueScore(p){
+  let pick=currentPick(), adp=+p.adp||+p.rank||999, dt=+p.dtRank||+p.rank||999, tier=+p.tier||10;
+  let fall=pick-adp; // positive = player has fallen beyond ADP
+  let score=fall*4.25;
+  if(fall>0 && dt<=pick+4) score+=18;          // value AND close to our board
+  if(fall>=6 && tier<=2) score+=32;            // elite tier falling is a smash
+  if(fall>=10 && dt<=20) score+=38;            // Chase/Puka type fall at pick 18
+  if(fall>=14 && dt<=12) score+=30;            // true premium player still sitting there
+  if(fall<0) score=fall*3.0;                   // avoid calling early ADP a value
+  return Math.max(-35,Math.min(125,score));
+}
+function scarcityScore(p){let info=tierCliffInfo(p); return info.score + Math.max(0,Math.min(10,picksUntilMine()-(info.picksAway||99)));}
+function projectionGap(p){let n=samePosNext(p); return n?((+p.proj||0)-(+n.proj||0)):0;}
+function scoreBreakdown(p){
+  let pos=basePos(p), pick=currentPick(), dt=+p.dtRank||+p.rank||999;
+  let raw={
+    bpa:bpaScore(p),
+    need:rosterNeedScore(p),
+    drop:scarcityScore(p),
+    demand:otherTeamDemand(pos),
+    value:valueScore(p),
+    trend:leagueTendency(p),
+    projGap:Math.max(0,Math.min(18,projectionGap(p)))*0.7
+  };
+  let fall = pick-(+p.adp||+p.rank||999);
+  let eliteFallBonus = (fall>=8 && (+p.tier||10)<=2) ? 55 : (fall>=5 && dt<=15 ? 32 : 0);
+  let reachPenalty = dt > pick+10 ? (dt-(pick+10))*8 : 0;
+  if(fall>=8 && dt<=25) reachPenalty *= .35; // if a genuine top player falls, don't bury them as a "need" mismatch
+  let qbPenalty = pos==='QB' && pick<38 ? 55 : pos==='QB' && pick<55 ? 24 : 0;
+  let lateOnlyPenalty = (pos==='K'||pos==='DST') && pick < state.settings.teams*(state.settings.rounds-4) ? 55 : 0;
+  let total=raw.bpa+raw.need+raw.drop+raw.demand+raw.value+raw.trend+raw.projGap+eliteFallBonus-reachPenalty-qbPenalty-lateOnlyPenalty;
+  return {total,raw,reachPenalty,qbPenalty,lateOnlyPenalty};
+}
+function recScore(p){return scoreBreakdown(p).total;}
+function getRecommendations(n=3){let av=available().slice(0,70); return av.map(p=>({p,score:recScore(p),bd:scoreBreakdown(p)})).sort((a,b)=>b.score-a.score).slice(0,n);}
+function getBestValue(){
+  let pick=currentPick();
+  return available().slice(0,90).map(p=>({p,val:pick-(+p.adp||+p.rank||999),score:valueScore(p)+Math.max(0,120-(+p.dtRank||999))*0.05+rosterNeedScore(p)*0.25})).filter(x=>x.val>0).sort((a,b)=>b.score-a.score)[0] || getRecommendations(1)[0];
+}
+function getRecommendation(){return getRecommendations(1)[0];}
+function switchTab(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); render(); window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function draftPlayer(id){let p=state.players.find(x=>playerId(x)===id); if(!p||draftedIds().has(id))return; let pick=currentPick(); state.drafted.push({pick,round:roundOf(pick),team:teamForPick(pick),player:p,id:playerId(p)}); save(); render();}
+function undo(){state.drafted.pop();save();render();}
+function resetDraft(){if(confirm('Reset the draft?')){state.drafted=[];save();render();}}
+function renderHeader(){let pick=currentPick(), tm=teamForPick(pick);$('pickTitle').textContent=teamName(tm); $('roundPill').textContent=`Round ${roundOf(pick)}`; $('teamPill').textContent=`Pick ${pick}`; let next=findNextMyPick(pick); $('nextMine').textContent=`You pick at ${next||'done'}`; $('draftedPill').textContent=`${state.drafted.length} / ${state.settings.teams*state.settings.rounds} drafted`;}
+function findNextMyPick(from){let max=state.settings.teams*state.settings.rounds; for(let i=from;i<=max;i++) if(teamForPick(i)===+state.settings.myPick) return i; return null;}
+
+function recommendationRoles(){
+  const av=available().slice(0,90);
+  const main=getRecommendations(1)[0];
+  const used=new Set(main?[playerId(main.p)]:[]);
+  const bestValue=av.map(p=>({p, val:currentPick()-(+p.adp||+p.rank||999), score:valueScore(p)+bpaScore(p)*0.18+rosterNeedScore(p)*0.35}))
+    .filter(x=>x.val>0 && !used.has(playerId(x.p)))
+    .sort((a,b)=>b.score-a.score)[0] || getRecommendations(3).find(x=>!used.has(playerId(x.p))) || main;
+  if(bestValue) used.add(playerId(bestValue.p));
+  const upside=av.map(p=>({p, score:upsideScore(p)}))
+    .filter(x=>!used.has(playerId(x.p)) && !['K','DST'].includes(basePos(x.p)))
+    .sort((a,b)=>b.score-a.score)[0] || getRecommendations(3).find(x=>!used.has(playerId(x.p))) || main;
+  return [
+    {role:'Recommended Pick', icon:'⭐', cls:'', rec:main, note:'Best overall decision'},
+    {role:'Best Value', icon:'💰', cls:'value-role', rec:bestValue, note:'Biggest ADP/D&T value'},
+    {role:'Upside Pick', icon:'🚀', cls:'upside-role', rec:upside, note:'Ceiling swing'}
+  ].filter(x=>x.rec);
+}
+function upsideScore(p){
+  const pos=basePos(p), tier=+p.tier||9, pick=currentPick(), dt=+p.dtRank||+p.rank||999;
+  const adpFall=Math.max(0,pick-(+p.adp||+p.rank||999));
+  let score=(tier<=1?40:tier<=2?28:tier<=3?18:8) + Math.max(0,120-dt)*.35 + Math.max(0,+p.proj||0)*.10 + adpFall*2;
+  if(['RB','WR'].includes(pos)) score+=12;
+  if(pos==='QB' && pick<55) score-=25;
+  if(pos==='TE' && tier<=2) score+=8;
+  return score;
+}
+function confidenceFromScore(score){return Math.max(62,Math.min(99,Math.round(score/2.05)));}
+function gradeFromConfidence(c){return c>=96?'A+':c>=91?'A':c>=86?'A-':c>=80?'B+':c>=74?'B':'B-';}
+function formatAdpValue(p){const v=currentPick()-(+p.adp||+p.rank||999);return {v,text:v>0?`+${v} value`:v===0?'At ADP':`${v} reach`,cls:v>=10?'mega':v>0?'hit':''};}
+function shortReasons(p){
+  const pos=basePos(p), n=samePosNext(p), cliff=tierCliffInfo(p), gap=n?((+p.proj||0)-(+n.proj||0)).toFixed(1):null;
+  const r=[];
+  if(gap!==null) r.push({icon:'📈', text:`<b>+${gap} pts</b> over next ${pos}`});
+  if(cliff.picksAway) r.push({icon:'📉', text:`Tier cliff in <b>${cliff.picksAway}</b> ${cliff.picksAway===1?'player':'players'}`});
+  r.push({icon:'🏗️', text:rosterFitText(p).replace('fills starting','Fills starting').replace('strengthens','Strengthens')});
+  r.push({icon:'👥', text:likelyTargetedText(pos)});
+  return r.slice(0,4);
+}
+
+function insightBadges(p){
+  const pos=basePos(p), cliff=tierCliffInfo(p), next=samePosNext(p), val=formatAdpValue(p), c=counts();
+  const tier=+p.tier||9;
+  const gap=next?((+p.proj||0)-(+next.proj||0)):0;
+  const chips=[];
+  chips.push({cls:'talent',emoji:'⭐',title:tier<=1?'Elite talent':tier<=2?'Top-tier talent':'Strong option',label:`Tier ${tier} • D&T ${p.dtRank||p.rank}`});
+  chips.push({cls:'fit',emoji:'🎯',title:starterNeed(pos,c)>0?`${pos} starter fit`:(['RB','WR','TE'].includes(pos)&&flexNeed(c)>0?'Flex fit':'Depth / luxury'),label:stripTags(rosterFitText(p))});
+  chips.push({cls:'cliff',emoji:'📉',title:cliff.picksAway?`Cliff in ${cliff.picksAway}`:'No urgent cliff',label:gap>0?`+${gap.toFixed(1)} pts vs next ${pos}`:'Similar next option'});
+  if(val.v>0) chips.push({cls:'value',emoji:'💰',title:`+${val.v} pick value`,label:`ADP ${p.adp||p.rank} at pick ${currentPick()}`});
+  else chips.push({cls:'risk',emoji:'⚖️',title:val.v<0?`${Math.abs(val.v)} pick reach`:'At ADP',label:`ADP ${p.adp||p.rank} at pick ${currentPick()}`});
+  return `<div class="insight-grid">${chips.map(x=>`<div class="insight-chip ${x.cls}"><div class="insight-emoji">${x.emoji}</div><div><b>${x.title}</b><span>${x.label}</span></div></div>`).join('')}</div>`;
+}
+function stripTags(s){return String(s).replace(/<[^>]*>/g,'');}
+function positionTierBars(){
+  const posList=['RB','WR','TE','QB'];
+  return posList.map(pos=>{
+    const av=available().filter(p=>basePos(p)===pos).sort((a,b)=>(+a.dtRank)-(+b.dtRank));
+    if(!av.length)return '';
+    const tier=+av[0].tier||9;
+    const left=av.filter(p=>(+p.tier||9)===tier).length;
+    const width=Math.max(8,Math.min(100,left*14));
+    return `<div class="tier-bar"><span>${pos}</span><div class="tier-track"><div class="tier-fill" style="width:${width}%"></div></div><span>${left} left</span></div>`;
+  }).join('');
+}
+function renderRecommendation(){
+  const roles=recommendationRoles(); let el=$('recommendation');
+  if(!roles.length){el.innerHTML='<h2>Draft complete</h2>';return}
+  el.innerHTML=`<div class="rec-top"><div><div class="muted" style="font-weight:1000;text-transform:uppercase;letter-spacing:.14em;font-size:11px">D&T Draft HQ 2.2</div><h2 style="margin:4px 0 0">Top 3 Targets</h2></div><button class="ghost" data-open-detail="${safeId(roles[0].rec.p)}">Why?</button></div><div class="rec-list">${roles.map((item,i)=>{
+    const rec=item.rec, p=rec.p, pos=basePos(p), conf=confidenceFromScore(rec.score||recScore(p));
+    const val=formatAdpValue(p); const bd=scoreBreakdown(p).raw;
+    return `<div class="rec-card ${i===0?'primary-rec':''}"><div class="rec-card-head"><div style="flex:1"><div class="role-chip ${item.cls}">${item.icon} ${item.role}</div><div class="rec-name" style="margin-top:10px;font-size:${i===0?'25px':'21px'}">${p.name}</div><div class="badges"><span class="badge ${pos}">${pos} • ${p.team}</span><span class="badge">Tier ${p.tier}</span><span class="badge">Bye ${p.bye||'?'}</span><span class="value-pill ${val.cls}">${val.text}</span></div></div><div><div class="score" style="min-width:62px;height:62px;--s:${conf}"><span style="width:47px;height:47px;border-radius:16px;font-size:13px">${conf}%</span></div><div class="conf-label">${gradeFromConfidence(conf)}</div></div></div>
+    ${insightBadges(p)}
+    <div class="quick-reasons">${shortReasons(p).map(x=>`<div class="quick-reason"><span class="qr-icon">${x.icon}</span><span>${x.text}</span></div>`).join('')}</div>
+    <button class="detailbtn" data-open-detail="${safeId(p)}">Why this pick?</button><button class="primary draft-cta" data-draft-id="${safeId(p)}">Draft ${p.name} →</button></div>`;
+  }).join('')}</div><div class="tier-bars"><div class="muted" style="font-weight:1000;text-transform:uppercase;letter-spacing:.12em;font-size:10px">Live tier cliffs</div>${positionTierBars()}</div>`;
+}
+function openPlayerDetail(id){
+  const p=state.players.find(x=>playerId(x)===id); if(!p)return;
+  const pos=basePos(p), val=formatAdpValue(p), bd=scoreBreakdown(p), conf=confidenceFromScore(bd.total), next=samePosNext(p), gap=next?((+p.proj||0)-(+next.proj||0)).toFixed(1):'—';
+  $('modalBody').innerHTML=`<button class="modal-close" id="closeModal2">Close</button><div class="role-chip">${pos} DETAIL</div><h2 style="font-size:30px;margin:12px 0 6px">${p.name}</h2><div class="badges"><span class="badge ${pos}">${pos} • ${p.team}</span><span class="badge">Tier ${p.tier}</span><span class="badge">Bye ${p.bye||'?'}</span><span class="value-pill ${val.cls}">${val.text}</span><span class="badge">ADP ${p.adp||p.rank}</span><span class="badge">D&T ${p.dtRank||p.rank}</span></div>${insightBadges(p)}<div class="quick-reasons">${shortReasons(p).map(x=>`<div class="quick-reason"><span class="qr-icon">${x.icon}</span><span>${x.text}</span></div>`).join('')}</div><button class="primary draft-cta" data-draft-id="${safeId(p)}">Draft ${p.name} →</button>`;
+  $('playerModal').classList.add('active');
+  const close=$('closeModal2'); if(close) close.onclick=()=>$('playerModal').classList.remove('active');
+}
+function rosterFitText(p){let c=counts(), pos=basePos(p); if(starterNeed(pos,c)>0)return `fills starting ${pos} slot <b>${(c[pos]||0)+1}/${lineup()[pos]||0}</b>`; if(['RB','WR','TE'].includes(pos)&&flexNeed(c)>0)return `strengthens FLEX pool <b>${c.FLEX+1}/${(+lineup().RB||0)+(+lineup().WR||0)+(+lineup().TE||0)+(+lineup().FLEX||0)}</b>`; if(pos==='QB')return `QB is less urgent in D&T unless value falls`; if(pos==='K'||pos==='DST')return `usually a late-round lineup fill`; return `luxury pick rather than urgent need`;}
+function assignRosterSlots(players=myPicks()){
+  let l=lineup();
+  let slots=[];
+  ['QB','RB','WR','TE','K','DST'].forEach(pos=>{for(let i=0;i<(+l[pos]||0);i++)slots.push({label:pos,accept:[pos],player:null});});
+  for(let i=0;i<(+l.FLEX||0);i++)slots.push({label:'FLEX',accept:['RB','WR','TE'],player:null});
+  for(let i=0;i<(+l.BN||0);i++)slots.push({label:'BN',accept:['QB','RB','WR','TE','K','DST'],player:null});
+  players.forEach(p=>{
+    let pos=basePos(p);
+    let exact=slots.find(s=>!s.player && s.label===pos && s.accept.includes(pos));
+    let flex=slots.find(s=>!s.player && s.label==='FLEX' && s.accept.includes(pos));
+    let bench=slots.find(s=>!s.player && s.label==='BN');
+    let target=exact||flex||bench;
+    if(target) target.player=p;
+  });
+  return slots;
+}
+function renderRosterStrip(){
+  let slots=assignRosterSlots(myPicks()); let c=counts(myPicks());
+  let html=slots.map(s=>`<div class="roster-player-slot ${s.player?'filled':''}"><div><div class="slot-label">${s.label}</div><div class="slot-player">${s.player?s.player.name:'Empty'}</div></div><div class="slot-bye">${s.player?('Bye '+(s.player.bye||'?')):'—'}</div></div>`).join('');
+  $('rosterStrip').className='roster-grid'; $('rosterStrip').innerHTML=html;
+  $('rosterSummary').innerHTML=`QB ${c.QB} • RB ${c.RB} • WR ${c.WR} • TE ${c.TE} • K ${c.K} • DST ${c.DST} • FLEX eligible ${c.FLEX}`;
+}
+function renderPlayers(){
+  let q=$('search').value.toLowerCase(), f=$('posFilter').value;
+  let av=available().filter(p=>(f==='ALL'||basePos(p)===f) && (p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q))).slice(0,45);
+  $('playersList').innerHTML=av.map(p=>{
+    let val=currentPick()-(+p.adp||+p.rank||0);
+    let valClass = val>=10 ? 'mega' : val>0 ? 'hit' : '';
+    let valText = val>0 ? `VALUE +${val}` : val===0 ? 'AT ADP' : `ADP ${val}`;
+    let cardClass = val>0 ? 'player-card value-hit' : 'player-card';
+    return `<div class="${cardClass}"><div><div class="player-name">${p.name} ${val>0?`<span class="value-pill ${valClass}">💰 ${valText}</span>`:''}</div><div class="meta"><span class="pos ${basePos(p)}">${basePos(p)}</span><span class="badge">${p.team}</span><span class="badge">T${p.tier}</span><span class="badge">Bye ${p.bye||'?'} </span>${val<=0?`<span class="value-pill ${valClass}">${valText}</span>`:''}<span class="badge">ADP ${p.adp||p.rank}</span><span class="badge">D&T ${p.dtRank||p.rank}</span></div></div><button class="draftbtn" data-draft-id="${safeId(p)}">Draft</button></div>`;
+  }).join('');
+}
+function boardValueClass(v){return v>0?'value-pos':v<0?'value-neg':'value-even';}
+function renderBoard(){let t=state.settings.teams,r=state.settings.rounds; let html='<tr><th>Rnd</th>'+Array.from({length:t},(_,i)=>`<th>${teamName(i+1)}</th>`).join('')+'</tr>'; for(let rd=1;rd<=r;rd++){html+=`<tr><th>${rd}</th>`; for(let tm=1;tm<=t;tm++){let pick=pickAt(rd,tm); let d=state.drafted.find(x=>x.pick===pick); let pos=d?basePos(d.player):''; if(d){let p=d.player; let adpDiff=pick-(+p.adp||+p.rank||pick); let dtDiff=pick-(+p.dtRank||+p.rank||pick); let adpText=(adpDiff>0?'+':'')+adpDiff; let dtText=(dtDiff>0?'+':'')+dtDiff; html+=`<td class="picked pos-${pos}"><div class="board-topline"><span>#${pick}</span><span class="poschip ${pos}">${pos}</span></div><div class="board-player">${p.name}</div><div class="board-meta"><span class="board-pill">${p.team}</span><span class="board-pill bye">Bye ${p.bye||'?'}</span><span class="board-pill">T${p.tier||'?'}</span></div><div class="board-values"><span class="board-pill ${boardValueClass(adpDiff)}">ADP ${adpText}</span><span class="board-pill dt">D&T ${p.dtRank||p.rank}</span></div></td>`;} else {html+=`<td><div class="board-topline"><span>#${pick}</span></div><div class="board-empty">—</div></td>`;} } html+='</tr>';} $('boardTable').innerHTML=html;}
+function renderTeam(){
+  const select=$('teamViewSelect');
+  const current=Math.min(state.settings.teams, Math.max(1, +(state.settings.viewTeam||state.settings.myPick||1)));
+  if(select){
+    select.innerHTML=Array.from({length:state.settings.teams},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>${i+1}. ${teamName(i+1)}</option>`).join('');
+  }
+  const title=$('teamTitle'); if(title) title.textContent=`${teamName(current)} Roster`;
+  let picks=state.drafted.filter(d=>d.team===current);
+  let players=picks.map(d=>d.player);
+  if(!players.length){$('myPlayers').innerHTML='<p class="muted">No players drafted by this team yet.</p>'; return;}
+  let slotHtml=assignRosterSlots(players).map(s=>`<div class="roster-player-slot ${s.player?'filled':''}"><div><div class="slot-label">${s.label}</div><div class="slot-player">${s.player?s.player.name:'Empty'}</div>${s.player?`<div class="meta"><span class="pos ${basePos(s.player)}">${basePos(s.player)}</span><span class="badge">${s.player.team}</span><span class="badge">Proj ${s.player.proj}</span></div>`:''}</div><div class="slot-bye">${s.player?('Bye '+(s.player.bye||'?')):'—'}</div></div>`).join('');
+  let pickedHtml=picks.map(d=>{let p=d.player; return `<div class="player-card"><div><div class="player-name">${p.name}</div><div class="meta"><span class="pos ${basePos(p)}">${basePos(p)}</span><span class="badge">${p.team}</span><span class="badge">Bye ${p.bye||'?'} </span><span class="badge">Proj ${p.proj}</span><span class="badge">Pick ${d.pick}</span></div></div></div>`}).join('');
+  $('myPlayers').innerHTML=`<h3>Lineup view</h3><div class="roster-grid">${slotHtml}</div><h3 style="margin-top:16px">Drafted players</h3>${pickedHtml}`;
+}
+function needPill(pos,current,target){
+  const done=current>=target;
+  const label=pos==='FLEX'?'Flex':pos;
+  return `<span class="slot pos-${pos} ${done?'complete':'need'}">${label} ${current}/${target}</span>`;
+}
+function renderNeeds(){let l=lineup(), html=''; for(let tm=1;tm<=state.settings.teams;tm++){let ps=state.drafted.filter(d=>d.team===tm).map(d=>d.player); let c=counts(ps); let flexTarget=(+l.RB||0)+(+l.WR||0)+(+l.TE||0)+(+l.FLEX||0); html+=`<div class="player-card"><div><div class="player-name">${teamName(tm)}</div><div class="roster-strip"><span class="slot ${c.QB>=(+l.QB||0)?'filled':''}">QB ${c.QB}/${+l.QB||0}</span><span class="slot ${c.RB>=(+l.RB||0)?'filled':''}">RB ${c.RB}/${+l.RB||0}</span><span class="slot ${c.WR>=(+l.WR||0)?'filled':''}">WR ${c.WR}/${+l.WR||0}</span><span class="slot ${c.TE>=(+l.TE||0)?'filled':''}">TE ${c.TE}/${+l.TE||0}</span><span class="slot ${c.FLEX>=flexTarget?'filled':''}">Flex ${Math.max(0,c.FLEX-((+l.RB||0)+(+l.WR||0)+(+l.TE||0)))}/${+l.FLEX||0}</span><span class="slot ${c.K>=(+l.K||0)?'filled':''}">K ${c.K}/${+l.K||0}</span><span class="slot ${c.DST>=(+l.DST||0)?'filled':''}">DST ${c.DST}/${+l.DST||0}</span></div></div></div>`;} $('needsList').innerHTML=html;}
+function renderRanks(){let list=state.players.slice().sort((a,b)=>(+a.dtRank)-(+b.dtRank)).slice(0,160); $('rankingsList').innerHTML=list.map((p,i)=>`<div class="row-card"><div class="movebox"><button data-move-id="${safeId(p)}" data-dir="-1">▲</button><button data-move-id="${safeId(p)}" data-dir="1">▼</button></div><div class="rank-form"><label>Tier<input data-id="${safeId(p)}" data-field="tier" value="${p.tier}"></label><label class="namefield">Player<input data-id="${safeId(p)}" data-field="name" value="${p.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></label><label>NFL<input data-id="${safeId(p)}" data-field="team" value="${p.team}"></label><label>Pos<input data-id="${safeId(p)}" data-field="pos" value="${basePos(p)}"></label><label>Bye<input data-id="${safeId(p)}" data-field="bye" value="${p.bye||''}"></label><label>ADP<input data-id="${safeId(p)}" data-field="adp" value="${p.adp||p.rank}"></label><label>Proj<input data-id="${safeId(p)}" data-field="proj" value="${p.proj||''}"></label></div></div>`).join(''); document.querySelectorAll('#rankingsList input').forEach(inp=>inp.addEventListener('change',e=>{let p=state.players.find(x=>playerId(x)===e.target.dataset.id); if(p){p[e.target.dataset.field]=e.target.value; save(); render();}}));}
+function moveRank(id,dir){let arr=state.players.sort((a,b)=>(+a.dtRank)-(+b.dtRank)); let i=arr.findIndex(p=>playerId(p)===id); let j=i+dir; if(i<0||j<0||j>=arr.length)return; [arr[i].dtRank,arr[j].dtRank]=[arr[j].dtRank,arr[i].dtRank]; state.players=arr.sort((a,b)=>(+a.dtRank)-(+b.dtRank)); save(); render();}
+function saveRankEdits(){document.querySelectorAll('#rankingsList input').forEach(inp=>{let p=state.players.find(x=>playerId(x)===inp.dataset.id); if(p)p[inp.dataset.field]=inp.value;}); save(); render();}
+function parseCSV(text){let rows=[];let cur='',row=[],q=false; for(let i=0;i<text.length;i++){let ch=text[i],n=text[i+1]; if(ch==='"'&&q&&n==='"'){cur+='"';i++;} else if(ch==='"')q=!q; else if(ch===','&&!q){row.push(cur);cur='';} else if((ch==='\n'||ch==='\r')&&!q){if(cur||row.length){row.push(cur);rows.push(row);row=[];cur='';} if(ch==='\r'&&n==='\n')i++;} else cur+=ch;} if(cur||row.length){row.push(cur);rows.push(row);} return rows;}
+function importFile(file){let reader=new FileReader(); reader.onload=()=>{let text=reader.result; if(file.name.endsWith('.json')){state=JSON.parse(text); save(); render(); return;} let rows=parseCSV(text); let head=rows.shift().map(h=>h.trim().toLowerCase()); function idx(names){return names.map(n=>head.indexOf(n)).find(i=>i>=0);} let ir=idx(['rk','rank','ecr']), it=idx(['tiers','tier']), iname=idx(['player name','player','name']), ite=idx(['team','nfl']), ip=idx(['pos','position']), ib=idx(['bye week','bye']), iadp=idx(['adp']); let imported=[]; rows.forEach((r,i)=>{let name=r[iname]; if(!name)return; let pos=(r[ip]||'').replace(/[0-9]/g,'').toUpperCase(); let rank=+(r[ir]||i+1), tier=+(r[it]||Math.ceil((i+1)/12)), adp=+(r[iadp]||rank); let adj=rank+(pos==='QB'?10:pos==='WR'?3:pos==='RB'?-6:0); imported.push({id:name,name,team:r[ite]||'',pos,tier,bye:r[ib]||'',rank,adp,proj:Math.max(35,310-rank*1.3),dtRank:adj});}); imported.sort((a,b)=>a.dtRank-b.dtRank).forEach((p,i)=>p.dtRank=i+1); state.players=imported; state.drafted=[]; save(); render(); }; reader.readAsText(file);}
+function renderSettings(){normaliseState(); $('teamsInput').value=state.settings.teams; $('roundsInput').value=state.settings.rounds; $('myPickInput').value=state.settings.myPick; let l=lineup(); ['QB','RB','WR','TE','FLEX','K','DST','BN'].forEach(pos=>{let el=$('lineup'+pos); if(el)el.value=l[pos]??0;}); let names=$('teamNameInputs'); if(names){names.innerHTML=Array.from({length:state.settings.teams},(_,i)=>`<label>${i+1}. Team name<input data-team-name="${i}" value="${teamName(i+1)}"></label>`).join('');}}
+function saveSettings(){state.settings.teams=+$('teamsInput').value; state.settings.rounds=+$('roundsInput').value; state.settings.myPick=+$('myPickInput').value; state.settings.lineup={}; ['QB','RB','WR','TE','FLEX','K','DST','BN'].forEach(pos=>{let el=$('lineup'+pos); state.settings.lineup[pos]=el?+el.value||0:0;}); state.settings.teamNames=Array.from(document.querySelectorAll('[data-team-name]')).map(i=>i.value.trim()||`Team ${(+i.dataset.teamName)+1}`); normaliseState(); save(); render();}
+function render(){normaliseState();renderHeader(); renderRecommendation(); renderRosterStrip(); renderPlayers(); renderBoard(); renderTeam(); renderNeeds(); renderRanks(); renderSettings();}
+$('search').addEventListener('input',renderPlayers); $('posFilter').addEventListener('change',renderPlayers); $('undoPick').addEventListener('click',undo); $('undoPickDraft').addEventListener('click',undo); $('resetDraftTop').addEventListener('click',resetDraft); $('resetDraft').addEventListener('click',resetDraft); $('saveSettings').addEventListener('click',saveSettings); $('saveRanks').addEventListener('click',saveRankEdits); $('exportJson').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dt-draft-save.json'; a.click();}); $('importFile').addEventListener('change',e=>{if(e.target.files[0])importFile(e.target.files[0]);}); $('newsNotes').value=localStorage.getItem('dt_news_notes')||''; $('newsNotes').addEventListener('input',e=>localStorage.setItem('dt_news_notes',e.target.value));
+$('teamViewSelect').addEventListener('change',e=>{state.settings.viewTeam=+e.target.value; save(); renderTeam();});
+
+document.addEventListener('click',e=>{
+  const detail=e.target.closest('[data-open-detail]');
+  if(detail){openPlayerDetail(detail.dataset.openDetail); return;}
+  const draft=e.target.closest('[data-draft-id]');
+  if(draft){draftPlayer(draft.dataset.draftId); return;}
+  if(e.target.id==='playerModal'){$('playerModal').classList.remove('active'); return;}
+  const mv=e.target.closest('[data-move-id]');
+  if(mv){moveRank(mv.dataset.moveId, +mv.dataset.dir); return;}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+render();
+</script>
+</body></html>
